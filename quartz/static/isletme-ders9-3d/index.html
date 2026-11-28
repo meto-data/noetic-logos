@@ -143,7 +143,9 @@ p.lead{margin:0 0 16px;font-size:clamp(14.5px,1.25vw,17.5px);line-height:1.58;co
 <script src="./three.min.js"></script>
 <script>
 (() => {
+  try {
   const T = window.THREE;
+  if (!T) throw new Error('Three.js yüklenemedi.');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1591,7 +1593,12 @@ p.lead{margin:0 0 16px;font-size:clamp(14.5px,1.25vw,17.5px);line-height:1.58;co
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-  setTimeout(() => { const ld = $('#load'); ld.style.opacity = '0'; setTimeout(() => ld.remove(), 500); }, 250);
+  setTimeout(() => { const ld = $('#load'); if (ld) { ld.style.opacity = '0'; setTimeout(() => ld.remove(), 500); } }, 250);
+  } catch (err) {
+    const ld = $('#load');
+    if (ld) ld.innerHTML = '<span>WebGL / 3D başlatılamadı</span><small style="letter-spacing:0;text-transform:none;color:#cbd5e1">' + (err && err.message ? err.message : err) + '</small>';
+    console.error(err);
+  }
 })();
 </script>
 </body>
