@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni — 3D Etkileşimli Ders</title>
+<style>
+:root{
+  --deep:#061428;
+  --navy:#0c2240;
+  --card:rgba(10,27,54,.78);
+  --amber:#e09f00;
+  --amberL:#ffd059;
+  --cyan:#38bdf8;
+  --emerald:#34d399;
+  --coral:#fb7185;
+  --paper:#f8fafc;
+  --mist:#cbd5e1;
+  --slate:#94a3b8;
+  --fd:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fb:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fm:'JetBrains Mono','Fira Code',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:var(--deep);color:var(--paper);font-family:var(--fb);-webkit-font-smoothing:antialiased;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;outline:none}
+#vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 65% 45%,rgba(6,20,40,.08) 0%,rgba(6,20,40,.58) 70%,rgba(4,12,26,.88) 100%)}
+#stage{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.scene{position:absolute;inset:0;padding:48px 64px 86px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .32s ease,transform .36s cubic-bezier(.2,.7,.2,1)}
+.scene.active{opacity:1;pointer-events:auto;transform:none}
+.scene.leaving{opacity:0;transform:translateY(-14px);transition:opacity .22s ease,transform .22s ease}
+.panel{max-width:680px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(203,213,225,.14);border-left:3px solid var(--amber);border-radius:14px;padding:28px 32px;box-shadow:0 24px 60px rgba(0,0,0,.45);pointer-events:auto}
+.panel.wide{max-width:780px}
+.kicker{font:700 12px/1 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker .tag{padding:3px 8px;border-radius:4px;background:rgba(224,159,0,.15);border:1px solid rgba(224,159,0,.35);color:var(--amberL);font-size:10.5px}
+h1,h2{margin:0 0 14px;font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#fff}
+h1{font-size:clamp(28px,3.6vw,46px)}
+h2{font-size:clamp(22px,2.7vw,34px)}
+p.lead{margin:0 0 16px;font-size:clamp(14.5px,1.25vw,17.5px);line-height:1.58;color:var(--mist)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .34s ease var(--bd,0s),transform .34s cubic-bezier(.2,.7,.2,1) var(--bd,0s);pointer-events:none}
+.scene.active .rv.on{opacity:1;transform:none;pointer-events:auto}
+.beat-stack{position:relative;min-height:175px;margin-top:8px}
+.beat-card{position:absolute;left:0;right:0;top:0;background:rgba(15,35,68,.62);border:1px solid rgba(203,213,225,.14);border-radius:10px;padding:18px 20px}
+.beat-card h3{margin:0 0 8px;font:700 17px/1.25 var(--fd);color:var(--amberL);display:flex;align-items:center;gap:8px}
+.beat-card p,.beat-card li{margin:0;font-size:14.5px;line-height:1.55;color:var(--mist)}
+.beat-card ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+.beat-card strong{color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.mini-card{background:rgba(15,35,68,.55);border:1px solid rgba(203,213,225,.12);border-radius:9px;padding:12px 14px}
+.mini-card b{display:block;font-size:13px;color:var(--amberL);margin-bottom:4px;font-family:var(--fd)}
+.mini-card span{font-size:13px;line-height:1.45;color:var(--mist)}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:5px 11px;border-radius:999px;font:600 12px var(--fm);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#bae6fd}
+.pill.amb{background:rgba(224,159,0,.14);border-color:rgba(224,159,0,.35);color:var(--amberL)}
+.pill.em{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.35);color:#a7f3d0}
+.pill.cor{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.35);color:#fecdd3}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;font:700 13px var(--fd);letter-spacing:.04em;background:var(--amber);color:#061428;transition:transform .15s,background .15s}
+.btn:hover{background:var(--amberL);transform:translateY(-1px)}
+.btn.sec{background:rgba(203,213,225,.1);color:var(--paper);border:1px solid rgba(203,213,225,.22)}
+.btn.sec:hover{border-color:var(--amber);color:var(--amberL);background:rgba(224,159,0,.1)}
+
+/* HUD & Controls */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#b45309,var(--amber),var(--amberL));width:0;transition:width .45s cubic-bezier(.2,.7,.2,1);z-index:12}
+#chap{position:fixed;left:24px;bottom:18px;font:700 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mist);z-index:10;background:rgba(6,20,40,.78);backdrop-filter:blur(10px);padding:6px 12px;border-left:2px solid var(--amber);border-radius:4px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud{position:fixed;right:24px;bottom:14px;z-index:10;display:flex;align-items:center;gap:8px;font:600 13px var(--fm);color:var(--slate)}
+#hud b{color:var(--amberL)}
+.hbtn{all:unset;cursor:pointer;padding:6px 11px;border-radius:6px;border:1px solid rgba(203,213,225,.2);background:rgba(6,20,40,.78);backdrop-filter:blur(10px);color:var(--mist);font:700 12px var(--fd);letter-spacing:.06em;text-transform:uppercase;transition:border-color .2s,color .2s,background .2s}
+.hbtn:hover,.hbtn:focus-visible{border-color:var(--amber);color:var(--amberL);background:rgba(224,159,0,.12)}
+#hudCount{padding:0 6px;font-variant-numeric:tabular-nums;color:var(--mist)}
+
+/* Speaker / Exam Notes */
+#notes{position:fixed;left:24px;right:24px;bottom:58px;z-index:20;background:rgba(6,20,40,.95);border:1px solid rgba(224,159,0,.45);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#notes p{margin:0;font-size:14.5px;line-height:1.5;color:var(--paper)}
+#notes .m{font:600 12px var(--fm);color:var(--amber);text-align:right;white-space:nowrap}
+
+/* Overview Grid */
+#over{position:fixed;inset:0;z-index:30;background:rgba(6,20,40,.96);backdrop-filter:blur(12px);overflow:auto;padding:36px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-content:start}
+#over button{all:unset;cursor:pointer;display:grid;gap:6px;padding:14px 16px;background:rgba(19,49,89,.52);border:1px solid rgba(203,213,225,.16);border-radius:8px;transition:border-color .15s,background .15s}
+#over button:hover,#over button.cur{border-color:var(--amber);background:rgba(224,159,0,.12)}
+#over b{font:700 12px var(--fm);letter-spacing:.12em;color:var(--amber)}
+#over span{font:700 15.5px/1.25 var(--fd);color:#fff}
+#over em{font:400 12.5px var(--fb);color:var(--slate);font-style:normal}
+
+/* Help Modal */
+#help{position:fixed;right:24px;bottom:58px;z-index:25;background:rgba(6,20,40,.96);border:1px solid rgba(203,213,225,.25);border-radius:10px;padding:16px 20px;display:grid;grid-template-columns:auto auto;gap:6px 20px;font-size:13.5px}
+#help b{font-family:var(--fm);color:var(--amberL)}
+#help span{color:var(--mist)}
+
+/* Blackout & Loader */
+#blackout{position:fixed;inset:0;z-index:50;background:#000;pointer-events:none;opacity:0;transition:opacity .25s}
+#blackout.on{opacity:1;pointer-events:auto}
+#load{position:fixed;inset:0;z-index:40;background:var(--deep);display:grid;place-content:center;gap:14px;text-align:center;font:700 16px var(--fm);letter-spacing:.16em;color:var(--slate);text-transform:uppercase;transition:opacity .5s}
+#load i{display:block;width:220px;height:3px;background:rgba(203,213,225,.18);margin:auto;overflow:hidden;border-radius:2px}
+#load i:after{content:"";display:block;height:100%;width:40%;background:var(--amber);animation:ld 1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+[hidden]{display:none!important}
+
+@media (max-width: 900px){
+  .scene{padding:18px 16px 76px;justify-content:flex-end}
+  .panel{max-width:100%;padding:18px 18px;max-height:58vh;overflow-y:auto}
+  .beat-stack{min-height:150px}
+  .beat-card{position:relative;display:none}
+  .beat-card.on{display:block}
+  .grid2{grid-template-columns:1fr}
+  #chap{display:none}
+  #hud{left:12px;right:12px;justify-content:space-between}
+  .hbtn.hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene,.rv,#bar{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="load"><span>3D Üretim Sahnesi Hazırlanıyor</span><i></i></div>
+<canvas id="gl" tabindex="0" aria-label="Üretim İşlevi 3D Etkileşimli Ders Sunumu"></canvas>
+<div id="vig"></div>
+<div id="stage"></div>
+<div id="bar"></div>
+<div id="chap"></div>
+<div id="hud">
+  <button class="hbtn" id="btnPrev" title="Geri (Sol Ok)">Geri</button>
+  <button class="hbtn" id="btnNext" title="İleri (Sağ Ok / Boşluk)">İleri</button>
+  <button class="hbtn hide-sm" id="btnNotes" title="Sınav Notu (N)">Not</button>
+  <button class="hbtn" id="btnOver" title="Tüm Bölümler (O)">Bölümler</button>
+  <button class="hbtn hide-sm" id="btnHelp" title="Kısayollar (?)">?</button>
+  <span id="hudCount"><b>1</b> / 57</span>
+</div>
+<div id="notes" hidden></div>
+<div id="over" hidden></div>
+<div id="help" hidden>
+  <b>Sağ / Aşağı / Boşluk</b><span>Sonraki Adım</span>
+  <b>Sol / Yukarı / Backspace</b><span>Önceki Adım</span>
+  <b>O</b><span>Tüm Bölümler</span>
+  <b>N</b><span>Sınav İpucu / Not</span>
+  <b>F</b><span>Tam Ekran</span>
+  <b>.</b><span>Ekranı Karart</span>
+  <b>Home / End</b><span>Başa / Sona</span>
+</div>
+<div id="blackout"></div>
+
+<script src="./three.min.js"></script>
+<script>
+(() => {
+  const T = window.THREE;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease5 = t => 1 - Math.pow(1 - t, 5);
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPACING = 72;
+
+  const cv = $('#gl');
+  const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  const scene = new T.Scene();
+  const bgColor = new T.Color(0x061428);
+  scene.background = bgColor;
+  scene.fog = new T.FogExp2(0x061428, 0.011);
+
+  const camera = new T.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 400);
+
+  // Global Lighting
+  const hemi = new T.HemisphereLight(0xdbeafe, 0x0f172a, 1.1);
+  scene.add(hemi);
+  const dir = new T.DirectionalLight(0xfffbeb, 1.9);
+  dir.position.set(18, 28, 22);
+  scene.add(dir);
+  const rim = new T.DirectionalLight(0x38bdf8, 0.9);
+  rim.position.set(-20, 10, -18);
+  scene.add(rim);
+
+  // Shared Floor Grid Texture
+  const gridTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const x = c.getContext('2d');
+    x.fillStyle = '#071830';
+    x.fillRect(0, 0, 512, 512);
+    x.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+    x.lineWidth = 2;
+    for (let i = 0; i <= 512; i += 64) {
+      x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 512); x.stroke();
+      x.beginPath(); x.moveTo(0, i); x.lineTo(512, i); x.stroke();
+    }
+    const tx = new T.CanvasTexture(c);
+    tx.wrapS = tx.wrapT = T.RepeatWrapping;
+    tx.repeat.set(80, 14);
+    return tx;
+  })();
+  const floor = new T.Mesh(
+    new T.PlaneGeometry(2400, 320),
+    new T.MeshStandardMaterial({ map: gridTex, roughness: 0.85, metalness: 0.25 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(700, -5.2, 0);
+  scene.add(floor);
+
+  // Shared Palette & Materials
+  const MAT = {
+    steel: new T.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.78, roughness: 0.28 }),
+    darkMetal: new T.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.4 }),
+    amber: new T.MeshStandardMaterial({ color: 0xe09f00, metalness: 0.4, roughness: 0.25, emissive: 0x78350f, emissiveIntensity: 0.4 }),
+    cyan: new T.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.25, emissive: 0x0369a1, emissiveIntensity: 0.45 }),
+    emerald: new T.MeshStandardMaterial({ color: 0x34d399, metalness: 0.25, roughness: 0.3, emissive: 0x065f46, emissiveIntensity: 0.4 }),
+    coral: new T.MeshStandardMaterial({ color: 0xfb7185, metalness: 0.25, roughness: 0.3, emissive: 0x881337, emissiveIntensity: 0.4 }),
+    glass: new T.MeshPhysicalMaterial({ color: 0xbae6fd, transmission: 0.72, opacity: 0.88, transparent: true, roughness: 0.08, metalness: 0.05, ior: 1.48 }),
+    wireCyan: new T.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.45 }),
+    wireAmber: new T.MeshBasicMaterial({ color: 0xffd059, wireframe: true, transparent: true, opacity: 0.55 }),
+    white: new T.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45, metalness: 0.1 })
+  };
+
+  function makeBox(w, h, d, mat) { return new T.Mesh(new T.BoxGeometry(w, h, d), mat); }
+  function makeCyl(rt, rb, h, mat, seg = 28) { return new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), mat); }
+
+  // Reusable Bottle Builder (LatheGeometry)
+  function createBottleMesh(scale = 1, mat = MAT.glass) {
+    const pts = [
+      new T.Vector2(0.01, -2.2),
+      new T.Vector2(1.05, -2.2),
+      new T.Vector2(1.12, -1.9),
+      new T.Vector2(1.10, 0.3),
+      new T.Vector2(0.95, 0.9),
+      new T.Vector2(0.42, 1.55),
+      new T.Vector2(0.42, 2.05),
+      new T.Vector2(0.48, 2.10),
+      new T.Vector2(0.36, 2.15)
+    ];
+    const grp = new T.Group();
+    const body = new T.Mesh(new T.LatheGeometry(pts, 36), mat);
+    const cap = makeCyl(0.46, 0.46, 0.36, MAT.amber, 24);
+    cap.position.y = 2.26;
+    const label = new T.Mesh(new T.CylinderGeometry(1.13, 1.13, 1.25, 36, 1, true), new T.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, side: T.DoubleSide }));
+    label.position.y = -0.65;
+    grp.add(body, cap, label);
+    grp.scale.setScalar(scale);
+    return grp;
+  }
+
+  // Reusable Toroidal Propeller (3D Printed Additive)
+  function createToroidalProp(mat = MAT.cyan) {
+    const g = new T.Group();
+    const hub = makeCyl(0.48, 0.48, 0.7, MAT.amber, 24);
+    hub.rotation.x = Math.PI / 2;
+    g.add(hub);
+    for (let i = 0; i < 3; i++) {
+      const loop = new T.Mesh(new T.TorusGeometry(1.15, 0.17, 16, 48), mat);
+      loop.rotation.z = (i * Math.PI * 2) / 3;
+      loop.rotation.x = 0.45;
+      loop.position.set(Math.cos(loop.rotation.z) * 1.15, Math.sin(loop.rotation.z) * 1.15, 0);
+      g.add(loop);
+    }
+    return g;
+  }
+
+  // 3D Stage Builders
+  const B = {
+    // 1. Hero Factory Core
+    hero(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0.2, 0);
+      const ring1 = new T.Mesh(new T.TorusGeometry(3.4, 0.14, 16, 64), MAT.amber);
+      const ring2 = new T.Mesh(new T.TorusGeometry(2.5, 0.1, 16, 64), MAT.cyan);
+      ring2.rotation.x = Math.PI / 3;
+      const core = new T.Mesh(new T.OctahedronGeometry(1.3, 0), MAT.emerald);
+      const sats = [];
+      for (let i = 0; i < 6; i++) {
+        const s = makeBox(0.55, 0.55, 0.55, i % 2 ? MAT.cyan : MAT.amber);
+        rig.add(s);
+        sats.push(s);
+      }
+      rig.add(ring1, ring2, core);
+      g.add(rig);
+      return {
+        pose: (b) => b === 0 ? { p: [0, 1.5, 19], l: [2.2, 0, 0], f: 40 } : { p: [4, 3.2, 16], l: [3.2, 0.2, 0], f: 38 },
+        update(t) {
+          ring1.rotation.y = t * 0.45;
+          ring1.rotation.x = Math.sin(t * 0.3) * 0.3;
+          ring2.rotation.z = -t * 0.6;
+          core.rotation.y = t * 0.8;
+          sats.forEach((s, i) => {
+            const a = t * 0.9 + (i * Math.PI * 2) / 6;
+            s.position.set(Math.cos(a) * 4.4, Math.sin(a * 1.5) * 1.4, Math.sin(a) * 4.4);
+            s.rotation.y = t;
+          });
+        }
+      };
+    },
+
+    // 2. Sekil Faydasi: Granul -> Preform -> 3D Sise Donusumu
+    bottleMorph(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+
+      // Granules cluster (Beat 0)
+      const granGroup = new T.Group();
+      const sphereGeo = new T.SphereGeometry(0.18, 12, 12);
+      const granules = [];
+      for (let i = 0; i < 42; i++) {
+        const m = new T.Mesh(sphereGeo, i % 3 === 0 ? MAT.amber : MAT.cyan);
+        const a = i * 2.39996;
+        const r = Math.sqrt(i / 42) * 1.8;
+        m.userData.base = new T.Vector3(Math.cos(a) * r, -1.6 + (i % 5) * 0.35, Math.sin(a) * r);
+        m.position.copy(m.userData.base);
+        granGroup.add(m);
+        granules.push(m);
+      }
+
+      // Preform / Mold ring (Beat 1)
+      const moldTop = new T.Mesh(new T.TorusGeometry(1.5, 0.16, 16, 48), MAT.amber);
+      moldTop.rotation.x = Math.PI / 2;
+      moldTop.position.y = 1.6;
+      const moldBot = moldTop.clone();
+      moldBot.position.y = -1.8;
+      const preform = makeCyl(0.48, 0.42, 2.2, MAT.cyan, 24);
+      preform.position.y = -0.2;
+
+      // Finished 3D Bottle (Beat 2)
+      const bottle = createBottleMesh(1.15, MAT.glass);
+      const glowRing = new T.Mesh(new T.TorusGeometry(2.2, 0.06, 12, 48), MAT.emerald);
+      glowRing.rotation.x = Math.PI / 2;
+      glowRing.position.y = -2.4;
+
+      rig.add(granGroup, moldTop, moldBot, preform, bottle, glowRing);
+      g.add(rig);
+
+      let sGran = 1, sPre = 0.001, sBot = 0.001;
+      return {
+        pose: (b) => b === 0 ? { p: [0, 1.4, 17], l: [2.4, -0.2, 0], f: 40 } : b === 1 ? { p: [3.2, 1.8, 15.5], l: [3.0, 0, 0], f: 38 } : { p: [5.5, 1.2, 14.5], l: [3.4, 0, 0], f: 36 },
+        update(t, dt, b) {
+          const k = 1 - Math.exp(-dt * 5);
+          sGran = lerp(sGran, b === 0 ? 1 : 0.001, k);
+          sPre = lerp(sPre, b === 1 ? 1 : 0.001, k);
+          sBot = lerp(sBot, b === 2 ? 1 : 0.001, k);
+
+          granGroup.scale.setScalar(sGran);
+          granGroup.rotation.y = t * 0.5;
+          granules.forEach((m, i) => {
+            m.position.y = m.userData.base.y + Math.sin(t * 2 + i) * 0.14;
+          });
+
+          preform.scale.set(sPre, sPre, sPre);
+          moldTop.scale.setScalar(sPre);
+          moldBot.scale.setScalar(sPre);
+          moldTop.position.y = lerp(2.2, 0.4, (Math.sin(t * 2.5) + 1) * 0.5);
+          moldBot.position.y = -moldTop.position.y;
+
+          bottle.scale.setScalar(sBot * 1.15);
+          bottle.rotation.y = t * 0.65;
+          glowRing.scale.setScalar(sBot);
+        }
+      };
+    },
+
+    // 3. 4 Temel Amac (4 Sutun)
+    pillars(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -1.8, 0);
+      const cols = [MAT.amber, MAT.cyan, MAT.emerald, MAT.coral];
+      const mats = [];
+      for (let i = 0; i < 4; i++) {
+        const p = makeBox(1.2, 3.8, 1.2, cols[i]);
+        p.position.set((i - 1.5) * 2.2, 1.9, Math.abs(i - 1.5) * -0.5);
+        const cap = new T.Mesh(new T.OctahedronGeometry(0.45), MAT.white);
+        cap.position.set(p.position.x, 4.3, p.position.z);
+        rig.add(p, cap);
+        mats.push({ p, cap });
+      }
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [1.5 + b * 1.4, 2.2, 16.5], l: [3.2 + b * 0.8, 0.5, 0], f: 40 }),
+        update(t, dt, b) {
+          const k = 1 - Math.exp(-dt * 5);
+          mats.forEach((m, i) => {
+            const active = i === b;
+            const targetY = active ? 2.4 : 1.6;
+            m.p.scale.y = lerp(m.p.scale.y, active ? 1.25 : 0.82, k);
+            m.p.position.y = lerp(m.p.position.y, targetY, k);
+            m.cap.position.y = m.p.position.y * 2 + 0.55 + Math.sin(t * 2.5 + i) * 0.15;
+            m.cap.rotation.y = t * (active ? 2.2 : 0.6);
+          });
+        }
+      };
+    },
+
+    // 4. Girdi -> Islem -> Cikti -> Geri Bildirim
+    pipeline(g) {
+      const rig = new T.Group();
+      rig.position.set(5.5, 0, 0);
+      const track = makeBox(10.5, 0.35, 2.2, MAT.darkMetal);
+      track.position.y = -1.2;
+      const box = makeBox(2.6, 2.6, 2.6, MAT.wireCyan);
+      const inner = makeBox(2.0, 2.0, 2.0, MAT.cyan);
+      const fbArc = new T.Mesh(new T.TorusGeometry(4.2, 0.1, 12, 48, Math.PI), MAT.amber);
+      fbArc.position.y = 1.2;
+      const items = [];
+      for (let i = 0; i < 6; i++) {
+        const it = makeBox(0.55, 0.55, 0.55, MAT.emerald);
+        rig.add(it);
+        items.push(it);
+      }
+      rig.add(track, box, inner, fbArc);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [1 + b * 1.5, 2.2, 17.5], l: [3.2, 0.2, 0], f: 40 }),
+        update(t) {
+          inner.rotation.y = t * 0.6;
+          box.rotation.y = -t * 0.3;
+          items.forEach((it, i) => {
+            const u = ((t * 0.28 + i / 6) % 1);
+            it.position.set(-4.6 + u * 9.2, -0.65, 0);
+            it.scale.setScalar(u > 0.48 ? 1.15 : 0.75);
+            it.rotation.y = t * 1.5;
+          });
+        }
+      };
+    },
+
+    // 5. Yonetim Alanlari & Kuresel Ag (Lego: Danimarka -> Cekya)
+    globalNet(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0.2, 0);
+      const globe = new T.Mesh(new T.SphereGeometry(2.7, 24, 18), MAT.wireCyan);
+      const ring = new T.Mesh(new T.TorusGeometry(3.4, 0.08, 12, 64), MAT.amber);
+      ring.rotation.x = Math.PI / 2.4;
+      const n1 = new T.Mesh(new T.SphereGeometry(0.32, 16, 16), MAT.amber);
+      n1.position.set(-1.6, 1.5, 1.5);
+      const n2 = new T.Mesh(new T.SphereGeometry(0.32, 16, 16), MAT.emerald);
+      n2.position.set(1.8, 0.8, 1.8);
+      rig.add(globe, ring, n1, n2);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2 + b * 1.2, 1.8, 16.5], l: [3.4, 0.2, 0], f: 38 }),
+        update(t) {
+          globe.rotation.y = t * 0.25;
+          ring.rotation.z = t * 0.4;
+        }
+      };
+    },
+
+    // 6. Stoklara Uretim (MTS)
+    mts(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.6, 0);
+      const boxes = [];
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 4; col++) {
+          const b = makeBox(0.9, 0.9, 0.9, (row + col) % 2 ? MAT.cyan : MAT.emerald);
+          b.position.set((col - 1.5) * 1.25, row * 1.1 - 0.8, 0);
+          rig.add(b);
+          boxes.push(b);
+        }
+      }
+      const belt = makeBox(7.2, 0.25, 2.2, MAT.darkMetal);
+      belt.position.set(0, -1.6, 1.8);
+      rig.add(belt);
+      g.add(rig);
+      return {
+        pose: () => ({ p: [2.2, 1.8, 16], l: [3.4, 0, 0], f: 40 }),
+        update(t, dt, b) {
+          boxes.forEach((bx, i) => {
+            bx.position.z = b === 1 ? Math.sin(t * 2 + i) * 0.25 : 0;
+          });
+        }
+      };
+    },
+
+    // 7. ATO vs ETO
+    atoEto(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+      const atoParts = [
+        makeBox(1.3, 0.7, 1.3, MAT.cyan),
+        makeBox(1.1, 0.7, 1.1, MAT.amber),
+        makeBox(0.9, 0.7, 0.9, MAT.emerald)
+      ];
+      atoParts.forEach((p, i) => { p.position.set(-2.2, (i - 1) * 1.4, 0); rig.add(p); });
+      const etoWire = new T.Mesh(new T.IcosahedronGeometry(1.75, 1), MAT.wireAmber);
+      etoWire.position.set(2.2, 0, 0);
+      const etoCore = new T.Mesh(new T.IcosahedronGeometry(1.2, 0), MAT.coral);
+      etoCore.position.set(2.2, 0, 0);
+      rig.add(etoWire, etoCore);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2 + b * 1.2, 1.6, 16.5], l: [3.4, 0, 0], f: 40 }),
+        update(t, dt, b) {
+          const k = 1 - Math.exp(-dt * 5);
+          atoParts.forEach((p, i) => {
+            const targetY = b >= 1 ? (i - 1) * 0.72 : (i - 1) * 1.5;
+            p.position.y = lerp(p.position.y, targetY, k);
+          });
+          etoWire.rotation.y = t * 0.5;
+          etoCore.rotation.x = t * 0.7;
+          etoCore.scale.setScalar(b === 2 ? 1.15 : 0.75);
+        }
+      };
+    },
+
+    // 8. 5 Temel Sure Kavrami
+    timeline(g) {
+      const rig = new T.Group();
+      rig.position.set(5.5, -0.4, 0);
+      const gates = [];
+      const colors = [MAT.amber, MAT.cyan, MAT.emerald, MAT.coral, MAT.amber];
+      for (let i = 0; i < 5; i++) {
+        const arch = new T.Mesh(new T.TorusGeometry(1.35, 0.11, 12, 32, Math.PI), colors[i]);
+        arch.position.set((i - 2) * 2.1, -0.6, 0);
+        rig.add(arch);
+        gates.push(arch);
+      }
+      const rail = makeBox(11, 0.25, 1.6, MAT.darkMetal);
+      rail.position.y = -0.8;
+      const runner = createBottleMesh(0.55, MAT.glass);
+      runner.position.y = 0.5;
+      rig.add(rail, runner);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [1.5 + b * 1.1, 2.0, 17], l: [3.2, 0, 0], f: 40 }),
+        update(t, dt, b) {
+          const u = (t * 0.22) % 1;
+          runner.position.x = -4.6 + u * 9.2;
+          gates.forEach((gt, i) => {
+            gt.scale.setScalar(i === b ? 1.22 : 0.92);
+          });
+        }
+      };
+    },
+
+    // 9. Birincil & Ikincil Uretim (Analitik vs Sentetik)
+    primarySecondary(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+      const layers = [];
+      for (let i = 0; i < 7; i++) {
+        const disc = makeCyl(1.4 - i * 0.1, 1.4 - i * 0.1, 0.35, i % 2 ? MAT.cyan : MAT.amber, 24);
+        disc.position.y = (i - 3) * 0.42;
+        rig.add(disc);
+        layers.push(disc);
+      }
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2.2, 1.6, 15.5], l: [3.2, 0, 0], f: 38 }),
+        update(t, dt, b) {
+          const k = 1 - Math.exp(-dt * 5);
+          layers.forEach((d, i) => {
+            const spread = b === 1 ? (i - 3) * 0.78 : b === 2 ? (i - 3) * 0.28 : (i - 3) * 0.42;
+            d.position.y = lerp(d.position.y, spread, k);
+            d.rotation.y = t * (0.4 + i * 0.08);
+          });
+        }
+      };
+    },
+
+    // 10. Talasli (Subtractive) vs Katmanli Imalat (Additive Toroidal)
+    cncVs3dp(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+
+      // Left: CNC Block + Spindle
+      const cncBlock = makeBox(2.2, 1.8, 2.2, MAT.steel);
+      cncBlock.position.set(-2.3, -0.5, 0);
+      const spindle = makeCyl(0.14, 0.06, 1.8, MAT.coral, 16);
+      spindle.position.set(-2.3, 1.2, 0);
+
+      // Right: Toroidal Propeller (Additive)
+      const prop = createToroidalProp(MAT.cyan);
+      prop.position.set(2.3, 0, 0);
+      const nozzle = makeCyl(0.08, 0.25, 0.9, MAT.amber, 16);
+      nozzle.position.set(2.3, 2.2, 0);
+
+      rig.add(cncBlock, spindle, prop, nozzle);
+      g.add(rig);
+      return {
+        pose: (b) => b === 0 ? { p: [0.5, 1.8, 17], l: [2.8, 0, 0], f: 40 } : b === 1 ? { p: [5.5, 1.5, 14.5], l: [4.2, 0, 0], f: 36 } : { p: [2.5, 2.2, 16.5], l: [3.5, 0, 0], f: 40 },
+        update(t, dt, b) {
+          spindle.position.x = -2.3 + Math.sin(t * 2.5) * 0.65;
+          spindle.position.z = Math.cos(t * 2.5) * 0.65;
+          spindle.rotation.y = t * 8;
+          prop.rotation.z = t * 1.4;
+          prop.rotation.y = Math.sin(t * 0.7) * 0.4;
+          nozzle.position.x = 2.3 + Math.cos(t * 3) * 0.9;
+          nozzle.position.z = Math.sin(t * 3) * 0.9;
+        }
+      };
+    },
+
+    // 11. Montaj Hatti
+    assembly(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.4, 0);
+      const line = makeBox(10, 0.3, 2.0, MAT.darkMetal);
+      line.position.y = -1.2;
+      rig.add(line);
+      const units = [];
+      for (let i = 0; i < 4; i++) {
+        const u = new T.Group();
+        const base = makeBox(1.2, 0.5, 1.0, MAT.steel);
+        const top = makeBox(0.8, 0.6, 0.8, MAT.amber);
+        top.position.y = 0.55;
+        u.add(base, top);
+        rig.add(u);
+        units.push({ u, top });
+      }
+      g.add(rig);
+      return {
+        pose: () => ({ p: [2.2, 2.2, 17], l: [3.2, 0, 0], f: 40 }),
+        update(t) {
+          units.forEach((item, i) => {
+            const p = ((t * 0.25 + i / 4) % 1);
+            item.u.position.set(-4.2 + p * 8.4, -0.8, 0);
+            item.top.position.y = p > 0.45 ? 0.55 : 2.2;
+          });
+        }
+      };
+    },
+
+    // 12. Surekli vs Parti Tipi Uretim
+    batch(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+      const blocks = [];
+      const bMats = [MAT.amber, MAT.cyan, MAT.coral];
+      for (let i = 0; i < 9; i++) {
+        const m = makeBox(0.85, 0.85, 0.85, bMats[Math.floor(i / 3)]);
+        m.position.set((i - 4) * 1.15, 0, 0);
+        rig.add(m);
+        blocks.push(m);
+      }
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2 + b * 0.8, 1.8, 17], l: [3.4, 0, 0], f: 40 }),
+        update(t, dt, b) {
+          blocks.forEach((m, i) => {
+            m.position.y = b >= 1 ? Math.sin(t * 2 + Math.floor(i / 3) * 1.5) * 0.6 : 0;
+            m.rotation.y = t * 0.7;
+          });
+        }
+      };
+    },
+
+    // 13. Atolye Tipi Uretim & CNC Cizelgeleme
+    workshop(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.5, 0);
+      const machines = [];
+      for (let i = 0; i < 6; i++) {
+        const m = makeBox(1.3, 1.4, 1.3, i % 2 ? MAT.steel : MAT.darkMetal);
+        m.position.set(((i % 3) - 1) * 2.6, 0, Math.floor(i / 3) * 2.6 - 1.3);
+        const beacon = new T.Mesh(new T.SphereGeometry(0.22), i % 3 === 0 ? MAT.amber : MAT.cyan);
+        beacon.position.set(m.position.x, 1.0, m.position.z);
+        rig.add(m, beacon);
+        machines.push(beacon);
+      }
+      g.add(rig);
+      return {
+        pose: () => ({ p: [2.5, 3.6, 16.5], l: [3.4, 0, 0], f: 40 }),
+        update(t) {
+          machines.forEach((bc, i) => { bc.scale.setScalar(0.85 + Math.sin(t * 3 + i) * 0.25); });
+        }
+      };
+    },
+
+    // 14. Hucresel Uretim (U-Hucre) & Proje Tipi (Folkart Kuleleri)
+    cellProject(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.5, 0);
+      const uRing = new T.Mesh(new T.TorusGeometry(2.2, 0.22, 16, 40, Math.PI * 1.35), MAT.emerald);
+      uRing.rotation.x = Math.PI / 2;
+      uRing.position.set(-2.2, -0.8, 0);
+      const tower1 = makeBox(1.1, 4.4, 1.1, MAT.cyan);
+      tower1.position.set(1.8, 1.2, 0);
+      const tower2 = makeBox(1.1, 4.4, 1.1, MAT.amber);
+      tower2.position.set(3.4, 1.2, -0.8);
+      rig.add(uRing, tower1, tower2);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2 + b * 1.2, 2.2, 17], l: [3.4, 0.2, 0], f: 40 }),
+        update(t) { uRing.rotation.z = Math.sin(t * 0.8) * 0.25; }
+      };
+    },
+
+    // 15. Tersine Muhendislik (Exploded View)
+    reverseEng(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+      const parts = [
+        makeCyl(0.9, 0.9, 1.2, MAT.steel),
+        new T.Mesh(new T.TorusGeometry(1.1, 0.16, 14, 36), MAT.amber),
+        makeCyl(0.5, 0.9, 0.8, MAT.cyan),
+        new T.Mesh(new T.OctahedronGeometry(0.65), MAT.emerald)
+      ];
+      parts.forEach(p => rig.add(p));
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2.2, 1.6, 15.5], l: [3.2, 0, 0], f: 38 }),
+        update(t, dt, b) {
+          const k = 1 - Math.exp(-dt * 5);
+          const spread = b >= 1 ? 1.55 : 0.45;
+          parts.forEach((p, i) => {
+            p.position.y = lerp(p.position.y, (i - 1.5) * spread, k);
+            p.rotation.y = t * 0.7 + i * 0.4;
+          });
+        }
+      };
+    },
+
+    // 16. Olceklenebilirlik & Prototip
+    scaleProto(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.5, 0);
+      const proto = createBottleMesh(1.0, MAT.wireCyan);
+      proto.position.set(-2.5, 0.4, 0);
+      const grid = new T.Group();
+      grid.position.set(2.2, 0, 0);
+      for (let x = -1; x <= 1; x++) {
+        for (let z = -1; z <= 1; z++) {
+          const u = makeCyl(0.32, 0.35, 1.4, MAT.emerald, 16);
+          u.position.set(x * 1.1, 0, z * 1.1);
+          grid.add(u);
+        }
+      }
+      rig.add(proto, grid);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2.2, 2.2, 16.5], l: [3.3, 0, 0], f: 40 }),
+        update(t, dt, b) {
+          proto.rotation.y = t * 0.8;
+          const s = b >= 1 ? 1 : 0.15;
+          grid.scale.lerp(new T.Vector3(s, s, s), 1 - Math.exp(-dt * 5));
+        }
+      };
+    },
+
+    // 17. Es Zamanli Muhendislik & AR-GE
+    concurrentRde(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0.2, 0);
+      const r1 = new T.Mesh(new T.TorusGeometry(2.1, 0.14, 16, 48), MAT.amber);
+      const r2 = new T.Mesh(new T.TorusGeometry(2.1, 0.14, 16, 48), MAT.cyan);
+      const r3 = new T.Mesh(new T.TorusGeometry(2.1, 0.14, 16, 48), MAT.emerald);
+      r2.rotation.y = Math.PI / 3;
+      r3.rotation.y = -Math.PI / 3;
+      rig.add(r1, r2, r3);
+      g.add(rig);
+      return {
+        pose: () => ({ p: [2.2, 1.5, 15.5], l: [3.4, 0.2, 0], f: 38 }),
+        update(t) {
+          r1.rotation.x = t * 0.6;
+          r2.rotation.z = t * 0.7;
+          r3.rotation.y = t * 0.5;
+        }
+      };
+    },
+
+    // 18. 4 Isyeri Duzeni Turu
+    layouts(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.5, 0);
+      const nodes = [];
+      for (let i = 0; i < 8; i++) {
+        const n = makeBox(0.9, 0.9, 0.9, i < 4 ? MAT.cyan : MAT.amber);
+        rig.add(n);
+        nodes.push(n);
+      }
+      const center = makeBox(1.8, 1.8, 1.8, MAT.emerald);
+      rig.add(center);
+      g.add(rig);
+      return {
+        pose: () => ({ p: [2.4, 5.2, 15.5], l: [3.4, -0.4, 0], f: 40 }),
+        update(t, dt, b) {
+          const k = 1 - Math.exp(-dt * 5);
+          center.scale.setScalar(lerp(center.scale.x, b === 3 ? 1.25 : 0.01, k));
+          nodes.forEach((n, i) => {
+            let tx = 0, tz = 0;
+            if (b === 0) { // Isleme gore (2 grup kume)
+              tx = (i < 4 ? -2.4 : 2.4) + (i % 2) * 1.2;
+              tz = (Math.floor(i / 2) % 2) * 1.4 - 0.7;
+            } else if (b === 1) { // Urune gore (duz hat)
+              tx = (i - 3.5) * 1.25; tz = 0;
+            } else if (b === 2) { // Hucresel (2 U-hucre)
+              const a = (i % 4) * (Math.PI / 3) - Math.PI / 2;
+              tx = (i < 4 ? -2.2 : 2.2) + Math.cos(a) * 1.2;
+              tz = Math.sin(a) * 1.2;
+            } else { // Proje tipi (merkez cevresinde)
+              const a = (i * Math.PI * 2) / 8 + t * 0.35;
+              tx = Math.cos(a) * 3.1; tz = Math.sin(a) * 3.1;
+            }
+            n.position.x = lerp(n.position.x, tx, k);
+            n.position.z = lerp(n.position.z, tz, k);
+          });
+        }
+      };
+    },
+
+    // 19. ISG & Saha Gercekleri
+    safety(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, -0.5, 0);
+      const pressBase = makeBox(3.0, 0.8, 2.2, MAT.darkMetal);
+      pressBase.position.y = -1.2;
+      const pressHead = makeBox(2.4, 0.8, 1.8, MAT.coral);
+      const cage = makeBox(3.8, 3.2, 3.0, MAT.wireAmber);
+      cage.position.y = 0.2;
+      rig.add(pressBase, pressHead, cage);
+      g.add(rig);
+      return {
+        pose: (b) => ({ p: [2.2, 1.8, 16], l: [3.2, 0, 0], f: 40 }),
+        update(t, dt, b) {
+          pressHead.position.y = b === 1 ? 0.5 + Math.sin(t * 4) * 0.8 : 0.8;
+          cage.scale.setScalar(b >= 1 ? 1.05 : 0.001);
+        }
+      };
+    },
+
+    // 20. Summary Panorama
+    summary(g) {
+      const rig = new T.Group();
+      rig.position.set(5.8, 0, 0);
+      const bottle = createBottleMesh(0.85, MAT.glass);
+      bottle.position.set(-2.1, 0, 0);
+      const prop = createToroidalProp(MAT.amber);
+      prop.position.set(2.1, 0, 0);
+      const ring = new T.Mesh(new T.TorusGeometry(3.8, 0.09, 14, 64), MAT.cyan);
+      ring.rotation.x = Math.PI / 2.2;
+      rig.add(bottle, prop, ring);
+      g.add(rig);
+      return {
+        pose: () => ({ p: [2.2, 1.8, 16.5], l: [3.4, 0, 0], f: 40 }),
+        update(t) {
+          bottle.rotation.y = t * 0.7;
+          prop.rotation.z = t * 1.1;
+          ring.rotation.z = -t * 0.35;
+        }
+      };
+    }
+  };
+
+  // 20 Scenes / 57 Beats covering the entire ders-9.md
+  const SCENES = [
+    {
+      id: 'kapak',
+      chap: 'Bütüncül Çerçeve',
+      title: 'Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni',
+      note: 'Sınav Odağı: İşletmenin nihai hedefi kârlılıktır; üretim işlevi bu hedefi kalite, düşük maliyet ve verimlilikle müşteriye sunulan mal/hizmete dönüştürür.',
+      beats: 2,
+      build: B.hero,
+      html: () => `
+        <div class="panel wide">
+          <div class="kicker"><span>YBS1003 • İŞLETME BİLİMİ • DERS 9</span><span class="tag">3D ETKİLEŞİMLİ DERS</span></div>
+          <h1>Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni</h1>
+          <p class="lead">Üretim işlevi, işletmenin nihai hedefi olan <strong>kârlılığı</strong> müşterinin ihtiyacını karşılayan mal ve hizmetlere dönüştüren ana mekanizmadır.</p>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Bütüncül Çerçeve</h3>
+              <p>Bir işletme neyi, nasıl ve nerede üreteceğine yalnızca makinelere bakarak karar vermez. Müşteri talebi, teknoloji, ürün tasarımı, işyeri yerleşimi ve insan faktörü birbirine sıkı sıkıya bağlıdır.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Akış Zinciri</h3>
+              <p><strong>Kârlılık Hedefi</strong> → <strong>Üretim Amaçları</strong> (Kalite, Düşük Maliyet, Verimlilik) → <strong>Sistem Kurulumu</strong> → <strong>Sınıflandırma</strong> → <strong>İşyeri Düzeni ve Saha Güvenliği</strong>.</p>
+            </div>
+          </div>
+          <div class="pill-row rv" data-b="0"><span class="pill amb">20 Sahne • 57 Adım</span><span class="pill">Sağ Ok / Boşluk ile İlerle</span><span class="pill em">O: Tüm Bölümler</span></div>
+        </div>`
+    },
+    {
+      id: 'sekil-faydasi',
+      chap: '1.1 Üretim ve Şekil Faydası',
+      title: 'Ham Girdiden Ürüne: Şekil Faydası',
+      note: 'Klasik Vize/Final Sorusu: Üretim işlevinin sağladığı temel fayda ŞEKİL FAYDASIDIR (granül plastik -> kalem gövdesi / şişe).',
+      beats: 3,
+      build: B.bottleMorph,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>1.1 ÜRETİMİN TANIMI VE ŞEKİL FAYDASI</span><span class="tag">3D DÖNÜŞÜM</span></div>
+          <h2>Üretim İşlemler Yönetimi</h2>
+          <p class="lead">Üretim, müşteri ihtiyacını karşılamak üzere mal ve hizmetlerin ortaya konulmasını kapsayan tüm süreçlerdir.</p>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>1. Ham Girdi (İşlenmemiş Madde)</h3>
+              <p>Müşteri için ham hâliyle doğrudan işe yaramayan girdi (ör. mercimek tanesi büyüklüğündeki ham granül plastik) tek başına tüketiciye bir fayda sunmaz.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>2. Dönüşüm Süreci (Enjeksiyon & Kalıp)</h3>
+              <p>Fabrika içi mal üretimiyle birlikte hizmet sunumu (<em>operations</em>), bakım-onarım, kalite ve malzeme akışı birlikte yönetilir: <strong>Üretim İşlemler Yönetimi</strong>.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>3. Şekil Faydası (Nihai Çıktı)</h3>
+              <p>Granül girdi kalıptan geçip şişeye veya kalem gövdesine dönüştüğünde müşterinin ihtiyacını karşılayan ürüne dönüşür. Üretimin temel yararı <strong>şekil faydası</strong>dır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'dort-amac',
+      chap: '1.2 Üretimin Dört Amacı',
+      title: 'Üretim Sisteminin Dört Temel Amacı',
+      note: 'Dikkat: Ucuz girdi maliyet düşürür ama kaliteyi bozabilir. Kalıcı maliyet düşüşünün ana yolu VERİMLİLİK artışıdır.',
+      beats: 4,
+      build: B.pillars,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>1.2 ÜRETİMİN DÖRT TEMEL AMACI</span></div>
+          <h2>Kârlılık, Kalite, Maliyet, Verimlilik</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>1. Kârlılık (Nihai Amaç)</h3>
+              <p>Yalnızca mutlak kâr elde etmek yetmez; yatırılan kaynağa göre kârlılığın (getiri oranının) sağlanması gerekir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>2. Kalite (Satışın Ön Koşulu)</h3>
+              <p>Mal veya hizmetin müşteri istek ve beklentilerini karşılama oranıdır. Müşteri fiyatıyla uyumlu kalite görmezse ürünü satın almaz.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>3. Düşük Maliyet</h3>
+              <p>Fiyatın müşteri beklentileriyle dengelenmesi için şarttır. Girdiyi ucuza almak ilk akla gelen yoldur ancak kaliteyi bozabilir ve sürdürülebilir değildir.</p>
+            </div>
+            <div class="beat-card rv" data-o="3">
+              <h3>4. Verimlilik (Kalıcı Çözüm)</h3>
+              <p>Birim girdi başına daha fazla çıktı üretmek veya birim çıktıyı daha az girdiyle elde etmektir. Çıktı adedi büyüdükçe birim maliyet kalıcı olarak düşer.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'sistem-yapisi',
+      chap: '1.3 Sistem Yapısı',
+      title: 'Üretim Sisteminin Yapısı ve Yönetimi',
+      note: 'Geri bildirim mekanizması çıktılardan gelen verilerle sistemi düzeltir.',
+      beats: 3,
+      build: B.pipeline,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>1.3 SİSTEMİN YAPISI VE YÖNETİM ALANLARI</span></div>
+          <h2>Dört Temel Unsur</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Girdi → İşlemler → Çıktı → Geri Bildirim</h3>
+              <p>Üretim faktörleri (hammadde, emek, sermaye, bilgi) süreçlerde işlenerek mal/hizmete dönüşür; çıktılardan gelen veriler sistemi düzeltir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Kurulum ve İşletme</h3>
+              <ul>
+                <li><strong>Kurulum:</strong> Uzun dönemli talep tahmini, kuruluş yeri, kapasite, teknoloji ve ürün tasarımı.</li>
+                <li><strong>İşletme:</strong> Kısa/orta dönemli hiyerarşik üretim planlaması ve fiilî üretim.</li>
+              </ul>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Sistemin Kontrolü</h3>
+              <p>Stok kontrolü, kalite kontrolü, bakım-onarım yönetimi ve büyük işletmelerde lojistik altında ele alınan depo/stok yönetimini kapsar.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'kuresel-ag',
+      chap: '1.3 Çok Merkezli Üretim',
+      title: 'Küresel Üretim Ağları',
+      note: 'Lego örneği: Danimarka + Çekya çok merkezli üretim eşgüdümünü gösterir.',
+      beats: 2,
+      build: B.globalNet,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>1.3 ULUSLARARASI EŞGÜDÜM</span></div>
+          <h2>Tek Fabrikanın Ötesinde</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Çok Merkezli Yapı</h3>
+              <p>Günümüzde üretim sistemleri tek bir fabrika binasıyla sınırlı kalmaz. Üretimin bir aşaması bir ülkede başlatılıp başka bir ülkedeki tesiste tamamlanabilir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Lego Örneği</h3>
+              <p>Danimarka merkezli Lego, üretiminin bir aşamasını Danimarka'da başlatıp Çekya'daki fabrikasında tamamlayarak piyasaya sürmektedir; bu durum uluslararası eşgüdüm gerektirir.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'mts',
+      chap: '2.1 Talebe Göre Sistemler',
+      title: 'Stoklara Üretim (Make to Stock)',
+      note: 'Stoklara üretimde amaç stok biriktirmek değil, talep anında ürünü hazır bulundurmaktır.',
+      beats: 2,
+      build: B.mts,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.1 MÜŞTERİ TALEBİNİ KARŞILAMA ŞEKLİ</span></div>
+          <h2>Stoklara Üretim</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Mantık ve Amaç</h3>
+              <p>Müşteri istemeden önce talep öngörülerek standart ürün üretilir. Amaç stok biriktirmek değil, <strong>talep anında ürünü hazır etmektir</strong>.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Hacim, Maliyet ve Hız</h3>
+              <p>Üretim hacmi <strong>en yüksek</strong>, birim maliyet <strong>en düşüktür</strong>. Tedarik hızı en yüksektir (bakkaldan su almak gibi). Özelleşmiş hatlar kurulur.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'ato-eto',
+      chap: '2.1 ATO ve ETO',
+      title: 'Sipariş Üstüne Montaj ve Tasarım',
+      note: 'Hacim 1’e kadar düşen ve birim maliyeti en yüksek olan sistem: Sipariş Üstüne Tasarım (ETO).',
+      beats: 3,
+      build: B.atoEto,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.1 SİPARİŞ ODAKLI SİSTEMLER</span></div>
+          <h2>Montaj (ATO) vs. Tasarım (ETO)</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Sipariş Üstüne Montaj (ATO / MTO)</h3>
+              <p>Katalogdaki çeşitler bellidir; temel girdiler ve ortak yarı mamuller stokta bekler, sipariş gelince birleştirilir. Orta hacim, orta maliyet ve orta tedarik hızı sunar.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Sipariş Üstüne Tasarım (ETO)</h3>
+              <p>Ürün tasarımı dahi yoktur; müşterinin ihtiyacına göre sıfırdan tasarlanır ve üretilir. Yarı mamul stoğu tutulmaz, hacim 1'e kadar düşer, maliyet en yüksek ve hız en yavaştır.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Genelleşmiş vs. Özelleşmiş Sistem</h3>
+              <p>Sipariş üstüne tasarımda çok çeşitli işleri yapabilen <strong>genelleşmiş</strong> sistemler, stoklara üretimde ise tek ürüne <strong>özelleşmiş</strong> sistemler kurulur.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'sure-kavramlari',
+      chap: '2.2 Temel Süre Kavramları',
+      title: 'Üretim Sistemlerinde 5 Temel Süre',
+      note: 'Dikkat: Bekleme süreleri İşlem Süresine girmez, Akış Süresine (Throughput Time) dahildir!',
+      beats: 4,
+      build: B.timeline,
+      html: () => `
+        <div class="panel wide">
+          <div class="kicker"><span>2.2 PERFORMANS VE HIZ ÖLÇÜMÜ</span></div>
+          <h2>Beş Temel Süre Kavramı</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Tedarik Süresi (Lead Time)</h3>
+              <p>Siparişin verilmesinden teslimata kadar geçen toplam süredir. Bakkaldan su almakta 1-1,5 dk iken, ETO'da tasarım onayından sevkiyata kadar tüm aşamaları kapsar.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Çevrim Süresi (Cycle Time)</h3>
+              <p>Sistemden ardı ardına çıkan iki ürün arasındaki süredir. Bir otomobilin montajı ~2 gün sürerken hattan her 3-10 dakikada bir araç çıkması çevrim süresini gösterir.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>İşlem Süresi vs. Akış Süresi (Throughput)</h3>
+              <p>Tek işlemin süresi (ör. şişe kapağının 5 sn'de kapanması) işlem süresidir. <strong>Akış süresi</strong> ise ön form şişenin depoda, dolumda ve sevkiyatta bekleme sürelerini de kapsar.</p>
+            </div>
+            <div class="beat-card rv" data-o="3">
+              <h3>Takt Zamanı</h3>
+              <p>Müşteri talebini tam olarak karşılayacak şekilde belirlenen çevrim süresidir. Gereksiz stok biriktirmemek için üretim hızı yalın üretimle talebe eşitlenir.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'birincil-ikincil',
+      chap: '2.3 Üretim Teknolojileri',
+      title: 'Birincil ve İkincil Üretim',
+      note: 'Sentetik üretim "yapay" değil, "birleştirme (sentez)" demektir (ör. sütten yoğurt üretimi).',
+      beats: 3,
+      build: B.primarySecondary,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.3 TEKNOLOJİK DÜZEYE GÖRE ÜRETİM</span></div>
+          <h2>Birincil, Analitik ve Sentetik Üretim</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Birincil (Primer) Üretim & Kavramlar</h3>
+              <p>Hammaddenin doğrudan doğadan elde edilmesidir (tarım, hayvancılık, madencilik, balıkçılık). <em>Processing</em> kimyasal/gıda, <em>Fabrication</em> katman birleştirme, <em>Manufacturing</em> fiziksel şekillendirmedir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>İkincil Üretim: Analitik Üretim</h3>
+              <p>Temel hammaddelerin ayrıştırıcı yöntemlerle bileşenlerine bölünmesidir: Ham petrolün rafineride 7-9 türeve ayrılması, sütün yağının ayrılması, ağaçtan selüloz eldesi.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>İkincil Üretim: Sentetik Üretim</h3>
+              <p>Bileşenlerin birleştirilmesidir ("yapay" değil, sentez anlamında). Petrol türevinden granül plastik veya <strong>süte maya katarak doğal yoğurt</strong> üretmek sentetik üretimdir.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'talasli-katmanli',
+      chap: '2.3 İmalat Yöntemleri',
+      title: 'Talaşlı İmalat vs. Katmanlı İmalat',
+      note: 'Toroidal (halka) pervaneler katmanlı imalatla üretilip drone ve denizaltılarda %100-110 verimlilik artışı sağlar.',
+      beats: 3,
+      build: B.cncVs3dp,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.3 İMALAT YÖNTEMLERİ</span><span class="tag">3D KARŞILAŞTIRMA</span></div>
+          <h2>Eksiltme (Subtractive) vs. Ekleme (Additive)</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Geleneksel ve Talaşlı İmalat</h3>
+              <p>Bir bütünden parça eksilterek (kesme, delme, yontma) veya pres/dökümle şekil vermedir. Malzeme ve enerji sarfiyatı yüksektir; iç bükey kanallarda <strong>geometrik kısıt</strong> bulunur.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Katmanlı İmalat (3D Yazıcı, SLM, SLA)</h3>
+              <p>Malzemeyi katman katman ekleyerek üretir. Sarfiyat düşüktür, geometrik kısıtları kaldırır: <strong>Toroidal pervaneler</strong> drone ve denizaltılarda %100-110 verimlilik sağlar.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Kalıp Maliyeti ve Hacim Dengesi</h3>
+              <p>Lego'da tek kalıp 150 bin $-750 bin € iken katmanlı imalat kalıp maliyetini sıfırlar (tam ETO). Ancak yüksek hacimli plastik şişede geleneksel yöntem hâlâ çok daha hızlıdır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'montaj',
+      chap: '2.3 Montaj',
+      title: 'Montaj Hattı Yaklaşımı',
+      note: '1910ların başında Henry Ford ve Sorensen tarafından sistematikleştirildi.',
+      beats: 2,
+      build: B.assembly,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.3 MONTAJ (ASSEMBLY)</span></div>
+          <h2>Parçalardan Nihai Ürüne</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Montajın Tanımı</h3>
+              <p>İmalatla üretilen standart veya yarı mamul parçaların birbirine eklenerek karmaşık nihai ürünlere dönüştürülmesi sürecidir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Tarihsel Dönüm Noktası</h3>
+              <p>1910'ların başında <strong>Henry Ford ve Sorensen</strong> tarafından sistematik hâle getirilen hareketli montaj hattı yaklaşımı, modern seri üretimin temelini oluşturmuştur.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'surekli-parti',
+      chap: '2.4 Süreç Örgütlenmesi',
+      title: 'Sürekli ve Parti Tipi Üretim',
+      note: 'Parti tipi üretimde ürün değişimlerinde setup (hazırlık) kayıpları oluşur.',
+      beats: 3,
+      build: B.batch,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.4 SÜREÇ ÖRGÜTLENMESİ</span></div>
+          <h2>Sürekli vs. Parti Tipi Üretim</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Sürekli Üretim Sistemleri</h3>
+              <p>7/24 çalışması şart değildir; sistem özellikleri değişmeden tekrar tekrar aynı ürünü üretir. Otomasyon kolay, hacim yüksek, birim maliyet düşüktür.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Parti Tipi Üretim (Kesikliye İlk Geçiş)</h3>
+              <p>Benzer işlemlerden geçen 3-4 farklı ürün sırayla partiler hâlinde (10.000 A, 30.000 B, 5.000 C) üretilir. Ölçek ekonomisinden kısmen vazgeçip kapsam ekonomisine yönelir.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Setup (Üretime Hazırlık) Kayıpları</h3>
+              <p>Ürün geçişlerinde duruş, temizlik, kalıp değişimi, deneme ve fire kayıpları çıkar. Planlama odağı ürün sırası ve hazırlık kayıplarını azaltmaktır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'atolye-cnc',
+      chap: '2.4 Atölye Tipi Üretim',
+      title: 'Atölye Üretimi ve Çizelgeleme',
+      note: 'Planlaması en zor sistem atölye tipi üretimdir; temel problem çizelgelemedir (scheduling).',
+      beats: 2,
+      build: B.workshop,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.4 KESİKLİ ÜRETİM</span></div>
+          <h2>Atölye Tipi Üretim & CNC</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Genel Amaçlı Tezgahlar</h3>
+              <p>10-50+ ürün çeşidinin üretildiği yapıdır. Matkap, torna, freze, taşlama ve <strong>CNC</strong> (3-5 eksenli, ileri örneklerde 11 eksen; 700-750 bin $) gibi genel amaçlı tezgahlar kullanılır. Küçük olmak zorunda değildir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Çizelgeleme (Scheduling) Problemi</h3>
+              <p>Planlaması en zor sistemdir. Eski NC tezgahlarda kodlar haftalarca elle girilirken CNC'de saatler içinde aktarılır; temel sorun işlerin makinelere hangi sırayla atanacağıdır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'hucresel-proje',
+      chap: '2.4 Hücresel ve Proje Tipi',
+      title: 'Hücresel Üretim ve Proje Tipi',
+      note: 'Folkart kuleleri örneği: Görsel olarak ikiz olsa da mevsim, işçilik, fiyatlar farklı olduğu için her biri ayrı projedir.',
+      beats: 3,
+      build: B.cellProject,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>2.4 ESNEKLİK VE TEKİL ÜRETİM</span></div>
+          <h2>Hücresel Üretim (FMS) & Proje Tipi</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Grup Teknolojisi / Hücresel Üretim</h3>
+              <p>Benzer işlemlerden geçen ürünler gruplanır ve her grup için özel üretim hücreleri kurulur. Robotik aktarımlı <em>Esnek Üretim Sistemleri (FMS)</em> ile atölye esnekliği ve sürekli verimlilik dengelenir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Proje Tipi Üretim</h3>
+              <p>Tekrarlanabilirlik yoktur; belirli başlangıç-bitiş arasında genellikle <strong>bir adet</strong> çıktı üretilir (bina, gemi, yazılım, Boeing hattı hariç yolcu uçakları).</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>İzmir Folkart Örneği & Teknikler</h3>
+              <p>Görsel olarak ikiz iki kule bile farklı mevsim, beton kuruma süresi ve maliyetler nedeniyle ayrı projedir. <strong>PERT, CPM, proje hızlandırma (crashing)</strong> ve kaynak dengeleme kullanılır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'tasarim-tersine',
+      chap: '3.1 Tasarım ve Tersine Müh.',
+      title: 'Pazarlama İlişkisi ve Tersine Mühendislik',
+      note: 'Steve Jobs’ın Lisa vakası, talebi ölçmeden ürün çıkarmanın riskini gösterir.',
+      beats: 3,
+      build: B.reverseEng,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>3.1 ÜRÜN TASARIMI VE FİKİR KAYNAKLARI</span></div>
+          <h2>Tersine Mühendislik ve Fikri Mülkiyet</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Arzın Nedeni Taleptir</h3>
+              <p>Müşteri tepkisini ölçmeden ürün sürmek ağır sonuçlar doğurur: Steve Jobs'ın diğer yöneticilerin itirazına rağmen çıkardığı <strong>Lisa</strong> modeli başarısız olup şirketten ilk kez kovulmasına yol açmıştır.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Fikir Kaynakları</h3>
+              <p>Müşteri beklentileri, yasal standartlar, yeni teknolojiler, çalışan önerileri (<strong>Kaizen</strong>) ve rakipler yeni ürün fikirlerinin kaynağıdır.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Tersine Mühendislik (Reverse Engineering)</h3>
+              <p>Rakip ürün bileşenlerine ayrılarak işlev ve montaj mantığı çözülür; ancak fikri mülkiyet yasaları gereği birebir kopyalama yasaktır (Apple–Samsung patent davaları).</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'fizibilite-olcek',
+      chap: '3.2 Fizibilite ve Prototip',
+      title: 'Fizibilite, Ölçeklenebilirlik ve Prototip',
+      note: 'Ölçeklenebilirlik, laboratuvardaki 1-2 örneğin milyonlarca adet üretilip üretilemeyeceğini sınar.',
+      beats: 2,
+      build: B.scaleProto,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>3.2 FİZİBİLİTE VE PROTOTİPLEME</span></div>
+          <h2>Ölçeklenebilirlik Eşiği</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Teknik ve Ekonomik Fizibilite</h3>
+              <p>En kritik eşik <strong>ölçeklenebilirlik</strong>tir: Laboratuvarda 1-2 adet üretilen ürünün milyonlarca adet üretilip üretilemeyeceği test edilir ve "tamam ya da devam" kararı verilir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Prototip ve Hızlı Prototipleme</h3>
+              <p>Rüzgar tüneli ve müşteri tepkisi testleri için hazırlanır (fuar konsept araçları). Eskiden sabundan model yontulurken bugün <strong>CAD</strong> ve 3D yazıcılarla <strong>hızlı prototipleme</strong> yapılır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'es-zamanli-arge',
+      chap: '3.3–3.4 Tasarım ve AR-GE',
+      title: 'Eş Zamanlı Mühendislik ve AR-GE',
+      note: 'Türkiye’deki işletmelerin neredeyse tamamı AR-GE içinde "Geliştirme" faaliyeti yürütür.',
+      beats: 3,
+      build: B.concurrentRde,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>3.3–3.4 DETAYLI TASARIM VE AR-GE</span></div>
+          <h2>Eş Zamanlı Mühendislik ve Stratejiler</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Üç Tasarım Ayağı (Eş Zamanlı Mühendislik)</h3>
+              <p><strong>Fonksiyonel</strong> (işlev), <strong>Biçimsel</strong> (görünüm) ve <strong>Süreç Tasarımı</strong> (nasıl üretilecek) art arda değil paralel yürütülmelidir: Eş zamanlı mühendislik.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>AR-GE'nin Üç Türü</h3>
+              <p><strong>Temel Araştırma</strong> (savunma, BASF, Pfizer, BioNTech mRNA), <strong>Uygulamalı Araştırma</strong> (bilginin kullanım alanı) ve <strong>Geliştirme</strong> (Türkiye'deki işletmelerin neredeyse tamamı).</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Üç Rekabet Stratejisi</h3>
+              <p>Kaynak büyüklüğüne göre: <strong>Yenilikçi strateji</strong> (pazar lideri), <strong>hızlı takipçilik</strong> ve olgunlaşmış ürünleri düşük maliyetle sunan <strong>korumacı (yavaş takipçi)</strong> strateji.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'isyeri-duzeni',
+      chap: '4.1 İşyeri Düzeni Türleri',
+      title: 'Dört Temel İşyeri Düzeni Modeli',
+      note: 'Kitlesel bireyselleştirme (Mass Customization), ürüne göre düzenlenmiş hatta standart parçalarla farklı modeller çıkarabilmektir.',
+      beats: 4,
+      build: B.layouts,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>4.1 İŞYERİ DÜZENİ (LAYOUT)</span><span class="tag">3D YERLEŞİM</span></div>
+          <h2>Fabrika İçi Yerleşim Modelleri</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>1. İşleme Göre (Süreç Temelli Yerleşim)</h3>
+              <p>Aynı tür makineler (torna, freze, boya) bir arada toplanır (hastanedeki bölümler gibi). Çeşitlilik yüksek; ancak akış karmaşık, taşıma maliyeti ve yarı mamul stoğu yüksektir.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>2. Ürüne Göre Düzenleme</h3>
+              <p>Ekipmanlar ürün işlem sırasına göre dizilir. Otomasyon kolay, maliyet düşüktür. Parçalar standardize edilirse aynı hatta <strong>kitlesel bireyselleştirme</strong> yapılabilir.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>3. Hücresel Üretim Düzeni</h3>
+              <p>Ürün gruplarına ayrılmış her hücre kendi içinde ürüne göre dizilmiş küçük bir hat gibi çalışır; çeşitlilik ve akış hızı tek tesiste birleşir.</p>
+            </div>
+            <div class="beat-card rv" data-o="3">
+              <h3>4. Proje Tipi Düzenleme</h3>
+              <p>Üretilen yapı (gemi, bina, uçak) yerinde sabit kalır; kum, betoniyer, iskele ve montaj ekipleri geçici olarak ürünün yanına taşınır.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'saha-isg',
+      chap: '4.2 & 5. Saha Gerçekleri',
+      title: 'Yerleşim Faktörleri, İSG ve Ara Eleman',
+      note: 'İSG’de ilk adım aşılması imkânsız fiziksel engel koymaktır; işçi ihmali olsa bile işverenin önlem ve denetim sorumluluğu sürer.',
+      beats: 3,
+      build: B.safety,
+      html: () => `
+        <div class="panel">
+          <div class="kicker"><span>4.2 & 5. SAHA GERÇEKLERİ</span></div>
+          <h2>Yerleşim, İş Güvenliği ve Ara Eleman</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Yerleşim Kararını Belirleyen Faktörler</h3>
+              <p>Zehirli gaz/titreşim ayrımı, çeşitlilik gereksinimi, bakım için makine arkası erişim payı, yaya-araç yollarının ayrılması ve tel örgü izolasyonu.</p>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Pres ve Sensör Sökme Vakaları</h3>
+              <p>Çalışanlar işi hızlandırmak için çift düğmeyi sırtıyla basıp aşabilir veya gece vardiyasında sensörü sökebilir. İlk adım <strong>aşılması imkânsız fiziksel engel</strong>, ardından sürekli eğitim ve denetimdir.</p>
+            </div>
+            <div class="beat-card rv" data-o="2">
+              <h3>Ara Eleman Kıtlığı Açmazı</h3>
+              <p>Nitelikli tekniker/teknisyen kıtlığı (Aliağa elektrik teknikeri örneği), kural ihlali yapan personeli işten çıkarmayı zorlaştırır; mesleki eğitim eksikliği yakıcı bir yönetim sorunudur.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'ozet',
+      chap: 'Özet ve Sınav Hazırlığı',
+      title: 'Ders 9 Bütüncül Özeti',
+      note: 'Tüm konuları pekiştirmek için İşletme Bilimi Test Modülüne geçebilirsin.',
+      beats: 2,
+      build: B.summary,
+      html: () => `
+        <div class="panel wide">
+          <div class="kicker"><span>ÖZET VE SINAV KONTROL LİSTESİ</span><span class="tag">TAMAMLANDI</span></div>
+          <h2>Altın Sınav Kuralları</h2>
+          <div class="beat-stack">
+            <div class="beat-card rv" data-o="0">
+              <h3>Temel Kavram Ayrılıkları</h3>
+              <ul>
+                <li>Üretim faydası: <strong>Şekil faydası</strong> | Kalıcı maliyet düşüşü: <strong>Verimlilik</strong></li>
+                <li>Bekleme süreleri: <strong>Akış süresine</strong> dahil, işlem süresine hariç</li>
+                <li>Yoğurt üretimi: <strong>Sentetik üretim</strong> | Toroidal pervane: <strong>Katmanlı imalat</strong></li>
+              </ul>
+            </div>
+            <div class="beat-card rv" data-o="1">
+              <h3>Örgütlenme ve Saha</h3>
+              <ul>
+                <li>Atölye tipi temel problem: <strong>Çizelgeleme</strong> | Parti tipi kayıp: <strong>Setup</strong></li>
+                <li>İSG ilk adım: <strong>Aşılması imkânsız fiziksel engel</strong> + kesintisiz denetim</li>
+              </ul>
+            </div>
+          </div>
+          <div class="actions rv" data-b="0">
+            <a class="btn" href="/noetic-logos/0-ybs-notlari/YBS1003-isletme-bilimi/ders-9">Ders 9 Notuna Dön</a>
+            <a class="btn sec" href="/noetic-logos/static/isletme-bilimi-module/index.html">İşletme Bilimi Testlerini Aç</a>
+          </div>
+        </div>`
+    }
+  ];
+
+  const stage = $('#stage');
+  const totalBeats = SCENES.reduce((acc, s) => acc + s.beats, 0);
+
+  // Build DOM & 3D Groups
+  SCENES.forEach((s, i) => {
+    const el = document.createElement('section');
+    el.className = 'scene';
+    el.id = 'sc-' + s.id;
+    el.innerHTML = s.html();
+    stage.append(el);
+    s.el = el;
+
+    const g = new T.Group();
+    s.x0 = i * SPACING;
+    s.y0 = Math.sin(i * 0.65) * 4;
+    s.z0 = Math.cos(i * 0.55) * 10;
+    g.position.set(s.x0, s.y0, s.z0);
+    scene.add(g);
+    s.g = g;
+    s.api = s.build(g, el);
+  });
+
+  // Overview Grid
+  const overEl = $('#over');
+  SCENES.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<b>${String(i + 1).padStart(2, '0')} • ${s.chap}</b><span>${s.title}</span><em>${s.beats} adım</em>`;
+    btn.onclick = () => { overEl.hidden = true; go(i, 0, false); };
+    overEl.append(btn);
+  });
+
+  let cur = -1, beat = 0;
+  const cam = { p: new T.Vector3(0, 1.5, 19), l: new T.Vector3(2.2, 0, 0), f: 40 };
+  let tw = null;
+
+  function poseOf(i, b) {
+    const s = SCENES[i];
+    const p = s.api.pose(b);
+    return {
+      p: new T.Vector3(p.p[0] + s.x0, p.p[1] + s.y0, p.p[2] + s.z0),
+      l: new T.Vector3(p.l[0] + s.x0, p.l[1] + s.y0, p.l[2] + s.z0),
+      f: p.f
+    };
+  }
+
+  function fly(to, dur) {
+    if (REDUCED) { cam.p.copy(to.p); cam.l.copy(to.l); cam.f = to.f; tw = null; return; }
+    tw = { t0: performance.now(), dur, from: { p: cam.p.clone(), l: cam.l.clone(), f: cam.f }, to };
+  }
+
+  function setBeat(el, b) {
+    $$('.rv', el).forEach(r => {
+      const o = r.dataset.o;
+      const on = o !== undefined ? +o === b : (+(r.dataset.b || 0) <= b);
+      r.classList.toggle('on', on);
+    });
+  }
+
+  function globalStep(idx, b) {
+    let sum = 0;
+    for (let i = 0; i < idx; i++) sum += SCENES[i].beats;
+    return sum + b + 1;
+  }
+
+  function updateHUD() {
+    const s = SCENES[cur];
+    const step = globalStep(cur, beat);
+    $('#hudCount').innerHTML = `<b>${step}</b> / ${totalBeats}`;
+    $('#bar').style.width = `${(step / totalBeats) * 100}%`;
+    $('#chap').textContent = `${String(cur + 1).padStart(2, '0')}/${SCENES.length} • ${s.chap}`;
+    $('#notes').innerHTML = `<p>${s.note}</p><div class="m">Sahne ${cur + 1} • Adım ${beat + 1}/${s.beats}</div>`;
+    $$('#over button').forEach((btn, idx) => btn.classList.toggle('cur', idx === cur));
+    try { history.replaceState(null, '', '#' + s.id + (beat ? '-' + (beat + 1) : '')); } catch (e) {}
+  }
+
+  function go(i, b = 0, instant = false) {
+    i = clamp(i, 0, SCENES.length - 1);
+    b = clamp(b, 0, SCENES[i].beats - 1);
+    const prev = cur, changed = i !== cur;
+    const s = SCENES[i];
+
+    if (changed) {
+      if (prev >= 0) {
+        const pe = SCENES[prev].el;
+        pe.classList.remove('active');
+        pe.classList.add('leaving');
+        setTimeout(() => pe.classList.remove('leaving'), 240);
+      }
+      s.el.classList.remove('leaving');
+      s.el.classList.add('active');
+    }
+
+    cur = i; beat = b;
+    SCENES.forEach((sc, idx) => { sc.g.visible = Math.abs(idx - cur) <= 2; });
+    setBeat(s.el, b);
+    const to = poseOf(i, b);
+    if (instant || prev < 0) { cam.p.copy(to.p); cam.l.copy(to.l); cam.f = to.f; tw = null; }
+    else { fly(to, changed ? 0.95 : 0.72); }
+    updateHUD();
+  }
+
+  function next() {
+    if (beat + 1 < SCENES[cur].beats) go(cur, beat + 1);
+    else if (cur + 1 < SCENES.length) go(cur + 1, 0);
+  }
+  function prev() {
+    if (beat > 0) go(cur, beat - 1);
+    else if (cur > 0) go(cur - 1, SCENES[cur - 1].beats - 1);
+  }
+
+  // Controls
+  $('#btnNext').onclick = next;
+  $('#btnPrev').onclick = prev;
+  $('#btnOver').onclick = () => { overEl.hidden = !overEl.hidden; $('#help').hidden = true; };
+  $('#btnNotes').onclick = () => { $('#notes').hidden = !$('#notes').hidden; };
+  $('#btnHelp').onclick = () => { $('#help').hidden = !$('#help').hidden; overEl.hidden = true; };
+
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
+      if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
+      e.preventDefault(); next();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Backspace') {
+      e.preventDefault(); prev();
+    } else if (e.key === 'o' || e.key === 'O') {
+      overEl.hidden = !overEl.hidden;
+    } else if (e.key === 'n' || e.key === 'N') {
+      $('#notes').hidden = !$('#notes').hidden;
+    } else if (e.key === '?') {
+      $('#help').hidden = !$('#help').hidden;
+    } else if (e.key === '.') {
+      $('#blackout').classList.toggle('on');
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    } else if (e.key === 'Home') {
+      go(0, 0);
+    } else if (e.key === 'End') {
+      const last = SCENES.length - 1;
+      go(last, SCENES[last].beats - 1);
+    } else if (e.key === 'Escape') {
+      overEl.hidden = true; $('#help').hidden = true; $('#blackout').classList.remove('on');
+    }
+  });
+
+  // Touch swipe & Wheel
+  let tx = 0, ty = 0, lastWheel = 0;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+  }, { passive: true });
+  addEventListener('wheel', e => {
+    if (!overEl.hidden) return;
+    const now = performance.now();
+    if (now - lastWheel < 450) return;
+    if (Math.abs(e.deltaY) > 25) { lastWheel = now; e.deltaY > 0 ? next() : prev(); }
+  }, { passive: true });
+
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  // Parse hash on load
+  let initI = 0, initB = 0;
+  if (location.hash.length > 1) {
+    const raw = location.hash.slice(1);
+    const m = raw.match(/^(.*?)(?:-(\d+))?$/);
+    if (m) {
+      const idx = SCENES.findIndex(s => s.id === m[1]);
+      if (idx >= 0) { initI = idx; initB = m[2] ? Math.max(0, +m[2] - 1) : 0; }
+    }
+  }
+  go(initI, initB, true);
+
+  // Render Loop
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const t = now / 1000;
+
+    if (tw) {
+      const p = clamp((now - tw.t0) / (tw.dur * 1000), 0, 1);
+      const e = ease5(p);
+      cam.p.lerpVectors(tw.from.p, tw.to.p, e);
+      cam.l.lerpVectors(tw.from.l, tw.to.l, e);
+      cam.f = lerp(tw.from.f, tw.to.f, e);
+      if (p >= 1) tw = null;
+    }
+
+    camera.position.copy(cam.p);
+    camera.lookAt(cam.l);
+    if (camera.fov !== cam.f) { camera.fov = cam.f; camera.updateProjectionMatrix(); }
+
+    SCENES.forEach((s, idx) => {
+      if (s.g.visible && s.api.update) s.api.update(t, dt, idx === cur ? beat : 0);
+    });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(() => { const ld = $('#load'); ld.style.opacity = '0'; setTimeout(() => ld.remove(), 500); }, 250);
+})();
+</script>
+</body>
+</html>

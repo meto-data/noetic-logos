@@ -6,6 +6,9 @@ title: "Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni"
 
 # Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni
 
+> [!tip] 3D Etkileşimli Ders Sunumu
+> Bu ders notunun 20 sahne / 57 adımlık 3D görselleştirilmiş sürümünü açmak için: **[3D Üretim İşlevi Sunumunu Başlat](/noetic-logos/static/isletme-ders9-3d/index.html)**
+
 ## Bütüncül Çerçeve: İşletmede Üretim Sistemi
 
 Üretim işlevi, işletmenin nihai hedefi olan kârlılığı müşterinin ihtiyacını karşılayan mal ve hizmetlere dönüştüren ana mekanizmadır. Bir işletme neyi, nasıl ve nerede üreteceğine yalnızca makine parkuruna bakarak karar vermez; müşteri talebinin niteliği, seçilen üretim teknolojisi, ürün tasarımı, işyeri yerleşimi ve sahadaki insan faktörü birbirine sıkı sıkıya bağlıdır. Talep belirsizliğinden fabrika içi güvenlik önlemlerine kadar uzanan bu yapı, işletmenin hem maliyetlerini hem de rekabet gücünü belirler.
