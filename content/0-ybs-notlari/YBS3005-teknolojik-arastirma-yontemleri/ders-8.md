@@ -36,7 +36,7 @@ Süreç üç adımda ilerler:
 2. **İlişkilendirme ve Literatür Kıyaslaması:** Çıkarılan kavramların sıklığı ölçülür ve bu kavramların alanyazındaki çalışmalarla örtüşüp örtüşmediğine bakılır. Gerçek bir çalışmada yapay zekâyı tanımlarken uzmanların sıkça `taklit` kavramına vurgu yaptığı görülebilir; aynı görüşmenin devamında riskler ve fırsatlar gibi alt boyutlar da benzer biçimde kodlanır.
 3. **Sınıflama ve Hiyerarşi Kurma:** İlişkili kavramlar çatı başlıklar altında toplanıp kelime ağaçları oluşturulur. Eskiden kâğıt üzerinde elle yapılan bu kodlama ve sınıflama işleri günümüzde **NVivo** gibi nitel analiz paket programlarıyla veya büyük dil modeli tabanlı araçlarla hızlandırılmaktadır.
 
-## [[Görüşme]] (Mülakat) Tekniği
+## [[gorusme-teknik|Görüşme]] (Mülakat) Tekniği
 
 Görüşme, araştırmacının katılımcıyla doğrudan iletişim kurarak tutum, deneyim ve gerekçeleri derinlemesine öğrendiği nitel veri toplama tekniğidir.
 
