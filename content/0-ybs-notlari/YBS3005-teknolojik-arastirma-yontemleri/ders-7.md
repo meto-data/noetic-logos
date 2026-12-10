@@ -35,7 +35,7 @@ Toplanan ham veri doğrudan analize girmez. Bilişim perspektifinden bakıldığ
 **[[Veri Dönüştürme]] (Transformasyon / Recoding)**, toplanan veriyi doğrudan kendi yapısıyla değil, analizin gerektirdiği yeni bir biçimde kullanmak için yeniden kodlamak veya ondan yeni veri türetmektir. İki temel biçimde uygulanır:
 
 
-- **Ölçek düzeyi düşürerek gruplama:** Gerçek sayısal değerleri taşıyan ve matematiksel işlem yapılabilen **[[ders-5#Rasyo Ölçek (Ratio Scale)|Oran Ölçeği]]** (ratio scale) verileri, daha alt bir ölçek olan **[[ders-5#Ordinal Ölçek (Ordinal Scale)|Sıralama Ölçeği]]** (ordinal scale) gruplarına çevrilebilir. Örneğin `18, 19, 20` gibi yaş verileri `18-25`, `25-40`, `40 ve üstü` biçiminde kategorilere bölünebilir. Benzer şekilde mutlak sıfırın *"hiçbir bilgi sunulmaması"* anlamına geldiği sayısal sınav puanları transkripte `AA, BA, BB` harf notları olarak işlenir.
+- **Ölçek düzeyi düşürerek gruplama:** Gerçek sayısal değerleri taşıyan ve matematiksel işlem yapılabilen **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Rasyo Ölçek (Ratio Scale)|Oran Ölçeği]]** (ratio scale) verileri, daha alt bir ölçek olan **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Ordinal Ölçek (Ordinal Scale)|Sıralama Ölçeği]]** (ordinal scale) gruplarına çevrilebilir. Örneğin `18, 19, 20` gibi yaş verileri `18-25`, `25-40`, `40 ve üstü` biçiminde kategorilere bölünebilir. Benzer şekilde mutlak sıfırın *"hiçbir bilgi sunulmaması"* anlamına geldiği sayısal sınav puanları transkripte `AA, BA, BB` harf notları olarak işlenir.
   - **Sınır ve bilgi kaybı:** Oran ölçeğinde 40 yaş 20 yaşın tam iki katıdır. Ancak yaş gruplarına veya harf notlarına dönüştürüldüğünde kimin kimden büyük ya da başarılı olduğu bilinse de aradaki farkın *ne kadar* olduğu bilgisi kaybolur ve matematiksel işlem yapılamaz.
 - **Ölçek değiştirmeden veri türetme:** Katılımcıdan alınan doğum yılı bilgisinden yaş değerinin hesaplanması gibi, mevcut değişken kendi ölçeği içinde analiz edilebilir başka bir değişkene dönüştürülür.
 
@@ -46,9 +46,9 @@ Toplanan ham veri doğrudan analize girmez. Bilişim perspektifinden bakıldığ
 
 | Ölçek Düzeyi                                                                | Temel Özelliği                                     | Kayıp Veride Kullanılacak Ölçü     | Örnek Değişken              |
 | :-------------------------------------------------------------------------- | :------------------------------------------------- | :--------------------------------- | :-------------------------- |
-| **[[ders-5#Nominal Ölçek (Nominal Scale)\|Adlandırma Ölçeği]] (Nominal)]]** | Yalnızca kategori belirtir, sıralama yok           | **Mod** (en sık tekrarlanan değer) | Cinsiyet, bölüm             |
-| **[[ders-5#Ordinal Ölçek (Ordinal Scale)\|Sıralama Ölçeği]] (Ordinal)**     | Sıra bildirir, farklar eşit veya ölçülebilir değil | **Medyan** (ortanca değer)         | Harf notu, memnuniyet grubu |
-| **[[ders-5#Rasyo Ölçek (Ratio Scale)\|Oran Ölçeği]] (Ratio)**               | Eşit aralıklı, mutlak sıfırlı, işlem yapılabilir   | **Aritmetik ortalama**             | Yaş, gelir, süre            |
+| **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Nominal Ölçek (Nominal Scale)\|Adlandırma Ölçeği]] (Nominal)]]** | Yalnızca kategori belirtir, sıralama yok           | **Mod** (en sık tekrarlanan değer) | Cinsiyet, bölüm             |
+| **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Ordinal Ölçek (Ordinal Scale)\|Sıralama Ölçeği]] (Ordinal)**     | Sıra bildirir, farklar eşit veya ölçülebilir değil | **Medyan** (ortanca değer)         | Harf notu, memnuniyet grubu |
+| **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Rasyo Ölçek (Ratio Scale)\|Oran Ölçeği]] (Ratio)**               | Eşit aralıklı, mutlak sıfırlı, işlem yapılabilir   | **Aritmetik ortalama**             | Yaş, gelir, süre            |
 
 İstatistiksel atama dışında araştırmacı, hedef kitleye dair mevcut bilgisine dayanarak bağlamsal bir tahmin değeri de atayabilir (örneğin üniversite sınıfından toplanan yaş verisinde eksik kayda `55` değil `20-21` aralığında bir değer yazılması).
 
@@ -59,7 +59,7 @@ Düzenlenmiş veriler, yapılarına göre farklı analiz kulvarlarına girer. So
 1. **Tanımsal (Betimsel) İstatistik:** Örneklemin genel profilini çıkarır (*"Sınıfın yaş ortalaması 21,5; %60'ı erkek, %40'ı kadındır."*).
 2. **Ortalama Karşılaştırması:** İki veya daha fazla grubun belirli bir değişkendeki ortalamalarını kıyaslar (*"Kadın öğrencilerin ders başarısı erkeklerden yüksektir"* veya *"2026 ihracat rakamları 2025'e göre %10 artmıştır"*).
 3. **Tahminleme:** Geçmiş verilerden bir denklem kurarak gelecek değerleri kestirir; bu amaçla **[[Doğrusal Regresyon]]** gibi modeller kullanılır.
-4. **Birlikte Hareket (İlişki) Analizi:** İki değişkenin değişim yönünü inceler. Ekonomi dersinde görüldüğü üzere fiyat arttıkça talebin azalması gibi ters yönlü hareketler negatif **[[ders-3#Değişkenler ve Nedensellik|Korelasyon]]** üretir.
+4. **Birlikte Hareket (İlişki) Analizi:** İki değişkenin değişim yönünü inceler. Ekonomi dersinde görüldüğü üzere fiyat arttıkça talebin azalması gibi ters yönlü hareketler negatif **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-3#Değişkenler ve Nedensellik|Korelasyon]]** üretir.
 
 ## Raporlama, saklama ve bertaraf (KVKK)
 
@@ -98,7 +98,7 @@ Deney kavramı yalnızca laboratuvarda tüplerin karıştırılması anlamına g
 
 Öğrenci memnuniyetini ölçmek için *"Memnun musunuz? Evet/Hayır"* diye tek bir soru sormak ya da akla gelen birkaç maddeyi (*"Kaynaklar güncel mi?", "Hoca adaletli mi?"*) alt alta sıralamak **[[Soru Formu]]** oluşturmaktır. Soru formu basit bilgiler verir ancak kavramı kuramsal olarak tüm yönleriyle yakalayamaz.
 
-**Ölçek** ise ölçülmek istenen soyut kavramın tüm **alt boyutlarını** kapsayan, önceden bilimsel ve istatistiksel süreçlerden geçirilerek doğrulanmış ölçme aracıdır. Tıpta sağlığı ölçmek için yalnızca boy ve kiloya bakmak yerine kan tahlilinden akciğer filmine kadar tam bir check-up yaptırmak buna benzer. Örneğin hizmet kalitesini ölçen **[[ders-5#Hizmet Kalitesi Modeli|SERVQUAL]]** ölçeği beklenti ile algı arasındaki farkı tek bir soruda sormaz; kavramı **fiziksel özellikler, empati, güvenilirlik, heveslilik ve güvence** olmak üzere beş alt boyutta ölçer.
+**Ölçek** ise ölçülmek istenen soyut kavramın tüm **alt boyutlarını** kapsayan, önceden bilimsel ve istatistiksel süreçlerden geçirilerek doğrulanmış ölçme aracıdır. Tıpta sağlığı ölçmek için yalnızca boy ve kiloya bakmak yerine kan tahlilinden akciğer filmine kadar tam bir check-up yaptırmak buna benzer. Örneğin hizmet kalitesini ölçen **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Hizmet Kalitesi Modeli|SERVQUAL]]** ölçeği beklenti ile algı arasındaki farkı tek bir soruda sormaz; kavramı **fiziksel özellikler, empati, güvenilirlik, heveslilik ve güvence** olmak üzere beş alt boyutta ölçer.
 
 **Temel Ayrım:** Soru formu pratik ve yüzeysel veri toplarken, ölçek bir yapıyı kuramsal alt boyutlarıyla eksiksiz ölçer.
 
@@ -123,7 +123,7 @@ Yeni bir ölçek yazmadan önce mutlaka literatür taranmalıdır. Türkiye'de g
 
 Anketlerde açık uçlu, kapalı uçlu, tek yanıtlı, çoktan seçmeli ve demografik sorular yer alabilir. Madde yazımının en kritik kuralı **tek bir maddede tek bir kavramı ölçmektir**. *"Hocamız dersi iyi anlatmaktadır ve adildir"* veya *"Sistem hızlı ve kullanışlıdır"* gibi ifadeler iki farklı boyutu tek soruda birleştirdiği için hatalıdır (sistem hızlı olabilir ama kullanışlı olmayabilir). *Ek örnek:* Bir ERP arayüzü değerlendirmesinde *"Arayüz anlaşılır ve raporlama modülü hatasızdır"* sorusu iki ayrı maddeye bölünmelidir.
 
-En yaygın ölçekleme biçimi 1950'lerde geliştirilen **[[ders-5#Likert Tipi Ölçek|Likert Ölçeği]]dir**. Yalnızca katılım düzeyi (*"Kesinlikle katılmıyorum - Kesinlikle katılıyorum"*) değil, davranış sıklığı (*"Asla, bazen, zaman zaman, sık sık, her zaman"*) veya beğeni (*"Çok kötü - Çok iyi"*) ifadeleriyle de kurulabilir. Genellikle **5'li** veya **7'li** tercih edilir; 9 ve 11 dereceli skalalarda katılımcının seçenekler arasındaki farkı ayırt etmesi zorlaşır. Katılımcıyı ortadaki *"kararsızım"* seçeneğine sığınmaktan alıkoyup taraf seçmeye zorlamak istendiğinde **çift sayılı skalalar** (örneğin 6'lı ölçek) kullanılır.
+En yaygın ölçekleme biçimi 1950'lerde geliştirilen **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Likert Tipi Ölçek|Likert Ölçeği]]dir**. Yalnızca katılım düzeyi (*"Kesinlikle katılmıyorum - Kesinlikle katılıyorum"*) değil, davranış sıklığı (*"Asla, bazen, zaman zaman, sık sık, her zaman"*) veya beğeni (*"Çok kötü - Çok iyi"*) ifadeleriyle de kurulabilir. Genellikle **5'li** veya **7'li** tercih edilir; 9 ve 11 dereceli skalalarda katılımcının seçenekler arasındaki farkı ayırt etmesi zorlaşır. Katılımcıyı ortadaki *"kararsızım"* seçeneğine sığınmaktan alıkoyup taraf seçmeye zorlamak istendiğinde **çift sayılı skalalar** (örneğin 6'lı ölçek) kullanılır.
 
 ## Anket uygulama türleri ve saha riskleri
 

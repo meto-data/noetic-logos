@@ -40,7 +40,7 @@ Süreç üç adımda ilerler:
 
 Görüşme, araştırmacının katılımcıyla doğrudan iletişim kurarak tutum, deneyim ve gerekçeleri derinlemesine öğrendiği nitel veri toplama tekniğidir.
 
-**Avantajları ve Sınırlılıkları:** Ankette yer almayan takip sorularının sorulabilmesi görüşmeye esneklik ve yüksek doğruluk kazandırır. Buna karşın uygulama ve deşifre süresi uzundur, ses veya görüntü kaydının maliyeti yüksektir ve [[ders-6#Örneklem Hatası ve Temsil Yeteneği|örneklem]] küçük kaldığı için sonuçların evrene genellenebilirliği düşüktür.
+**Avantajları ve Sınırlılıkları:** Ankette yer almayan takip sorularının sorulabilmesi görüşmeye esneklik ve yüksek doğruluk kazandırır. Buna karşın uygulama ve deşifre süresi uzundur, ses veya görüntü kaydının maliyeti yüksektir ve [[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-6#Örneklem Hatası ve Temsil Yeteneği|örneklem]] küçük kaldığı için sonuçların evrene genellenebilirliği düşüktür.
 
 ### Yapılandırma Düzeyine Göre Görüşme Türleri
 
@@ -80,7 +80,7 @@ YBS araştırmalarında doğrudan insan beyanına dayanan anketlerin yerini gide
 
 E-ticaret sitelerindeki log analizleri doğrudan tasarıma yön verir. Örneğin bir hava yolu şirketinin (Pegasus) 7-8 adımlı bilet satın alma sürecinde, son ödeme ekranında seçilen biletin tarih bilgisi gösterilmediği için kullanıcıların tereddüde düşüp sepeti terk ettiği loglardan fark edilmiştir. Adım sayısı azaltılıp son ekrana uçuş özetini gösteren bir açılır liste eklendiğinde satın alma oranı yükselmiştir.
 
-Dijital iz verileri [[ders-5#Rasyo Ölçek (Ratio Scale)|ölçek düzeyleri]] açısından da anketten ayrılır. Kullanıcıya *"Günde kaç kez Instagram'a bakarsınız?"* diye sorulduğunda alınan *"4-5 kez"* yanıtı tahmine dayandığı için **[[ders-5#Ordinal Ölçek (Ordinal Scale)|sıralı (ordinal) ölçek]]** düzeyinde kabaca bir büyüklük verir. Buna karşın sistem loglarından çekilen `4 saat 32 dakika 43 saniye` verisi gerçek sıfır noktasına sahip, matematiksel işlem yapılabilen **[[ders-5#Rasyo Ölçek (Ratio Scale)|oran (ratio) ölçeği]]** verisidir.
+Dijital iz verileri [[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Rasyo Ölçek (Ratio Scale)|ölçek düzeyleri]] açısından da anketten ayrılır. Kullanıcıya *"Günde kaç kez Instagram'a bakarsınız?"* diye sorulduğunda alınan *"4-5 kez"* yanıtı tahmine dayandığı için **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Ordinal Ölçek (Ordinal Scale)|sıralı (ordinal) ölçek]]** düzeyinde kabaca bir büyüklük verir. Buna karşın sistem loglarından çekilen `4 saat 32 dakika 43 saniye` verisi gerçek sıfır noktasına sahip, matematiksel işlem yapılabilen **[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-5#Rasyo Ölçek (Ratio Scale)|oran (ratio) ölçeği]]** verisidir.
 
 ### Gözlem Notlarının Analiz Süreci
 

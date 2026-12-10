@@ -182,7 +182,7 @@ flowchart TD
 ```
 
 ### Süreğen Bileşenler: Literatür Taraması ve Yöntemsel Tercihler
-[[ders-4#Literatür Taraması (Yazın Taraması)|Literatür Taraması]] (Yazın Taraması) ve **Yöntem-Teknik Belirleme** araştırmanın tek bir safhasında yapılıp sonlandırılan işlemlerden bağımsızdır. Tüm adımlarda döngüsel olarak icra edilir:
+[[ATLAS/0-ybs-notlari/YBS3005-teknolojik-arastirma-yontemleri/ders-4#Literatür Taraması (Yazın Taraması)|Literatür Taraması]] (Yazın Taraması) ve **Yöntem-Teknik Belirleme** araştırmanın tek bir safhasında yapılıp sonlandırılan işlemlerden bağımsızdır. Tüm adımlarda döngüsel olarak icra edilir:
 1. **Problem Aşamasında Literatür:** Literatürdeki kuramsal boşlukları (**[[Research Gap]]**) yakalamak ve çalışılmış konuları mükerrer şekilde ele almaktan kaçınmak için taranır.
 2. **Tasarım Aşamasında Literatür:** Geçerliliği ve güvenilirliği kanıtlanmış ölçekleri devralmak ve araştırma modelini kuramsal tabana oturtmak için taranır.
 3. **Veri Analizi Aşamasında Literatür:** Eldeki veri tipine en uygun analitik ve istatistiksel testleri tayin etmek için taranır.
