@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/kavramlar/hukuk
-created: 2026-11-22
 ---
 Kişi ile eşya (maddi malvarlığı) arasındaki doğrudan hukukî bağ.
 

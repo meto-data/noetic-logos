@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - Genellikle 1 yıldan kısa vadeli **borçlanma araçlarıdır**.
 - Faiz yerine genellikle [[iskonto]] ile satılırlar.

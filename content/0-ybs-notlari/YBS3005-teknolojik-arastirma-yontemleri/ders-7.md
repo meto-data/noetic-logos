@@ -3,7 +3,7 @@ ders: "Bilişimde Teknolojik Araştırma Yöntemleri"
 hafta: "Vize Sonrası"
 tarih: "2026-11-17"
 bolum: "Yönetim Bilişim Sistemleri (YBS)"
-konu: "Veri İşlemleri Döngüsü, Veri Kaynakları, Veri Toplama Teknikleri ve Anket Tasarımı"
+title: "7- Veri İşlemleri Döngüsü, Veri Kaynakları, Veri Toplama Teknikleri ve Anket Tasarımı"
 created: "2026-11-17"
 draft: false
 ---

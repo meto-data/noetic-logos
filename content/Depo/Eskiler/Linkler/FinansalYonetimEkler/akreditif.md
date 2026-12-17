@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - akredite > akreditif.
 - Fransızca *accrediter* "kredi vermek, inandırıcı kılmak" fiilinden alıntı.

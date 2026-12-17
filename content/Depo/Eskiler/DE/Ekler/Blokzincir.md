@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/dijital-ekonomi
-created: 2026-11-22
 ---
 - Temelinde **[[Dağıtık Defter Teknolojisi]]** vardır.
 	- Verilerin merkezi bir otoriteye ihtiyaç duymadan, birden çok yerde eşzamanlı olarak saklandığı ve güncellendiği bir sistem.

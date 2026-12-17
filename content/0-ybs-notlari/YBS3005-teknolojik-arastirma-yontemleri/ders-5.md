@@ -3,7 +3,7 @@ ders: Bilişimde Teknolojik Araştırma Yöntemleri
 hafta: 5
 tarih: 2026-10-13
 bolum: Yönetim Bilişim Sistemleri (YBS)
-konu: Bilimsel Araştırma Yöntemlerinde Ölçme Kuramı, Ölçek Düzeyleri ve Tutum Ölçekleme Teknikleri
+title: 5- Bilimsel Araştırma Yöntemlerinde Ölçme Kuramı, Ölçek Düzeyleri ve Tutum Ölçekleme Teknikleri
 created: 2026-10-13
 draft: false
 ---

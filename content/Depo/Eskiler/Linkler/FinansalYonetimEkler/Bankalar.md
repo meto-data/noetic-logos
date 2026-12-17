@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - Bankalar, kamu hukuku ve Merkez Bankası düzenlemelerine tâbi, esas faaliyet alanı mevduat kabulü olan stratejik işletmelerdir. 
 - Sermaye piyasalarında ise sadece geleneksel bankacılıkla sınırlı kalmayıp; **kıymetlerin halka arzına aracılık etmek, ikincil piyasada alım-satım yürütmek ve repo gibi geri alım taahhütlü işlemleri gerçekleştirmek gibi kritik roller üstlenirler.** Bu süreçte hem kurumsal hem bireysel müşteriler için yeni finansal araçlar ihraç ederek piyasa derinliğine katkı sağlarlar.

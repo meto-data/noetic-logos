@@ -1,6 +1,5 @@
 ---
 title: "Domain 1A: Bilgi Sistemleri Denetim Süreci ve Organizasyonel Yapı"
-created: 2026-11-22
 ---
 # Domain 1: Bilgi Sistemleri Denetim Süreci ve Organizasyonel Yapı
 

@@ -42,7 +42,7 @@ Derste aktarılan yargı kararında, husumetli olduğu kişi sabah yolda mekan s
 
 ### Iztırar (Zorunluluk) Hali
 
-[[Iztırar Hali]] (zorunluluk hali), kişinin kendi sebep olmadığı bir tehlikeden kurtulmak için olayla ilgisiz bir üçüncü kişinin hakkına zarar vermek zorunda kalmasıdır. Unsurları şunlardır:
+[[Iztırar Hâli]] (zorunluluk hali), kişinin kendi sebep olmadığı bir tehlikeden kurtulmak için olayla ilgisiz bir üçüncü kişinin hakkına zarar vermek zorunda kalmasıdır. Unsurları şunlardır:
 
 - **Tehlike bulunması:** Kendisine veya başkasına ait bir hakka yönelmiş bir **tehlike** olmalıdır (bir insan saldırısı şart değildir).
 - **Kendi kusuruyla doğmama ve yakınlık:** Tehlikeye kişinin kendisi yol açmamış olmalı, tehlike mevcut veya çok yakın bulunmalıdır.
@@ -65,7 +65,7 @@ Hukuk düzeni, günlük yaşamdaki her gelişmeye değil, yalnızca kendi belirl
 
 ### Hukuki Olay ve Hukuki Fiil
 
-**[[Hukuki Olay]]**, hukuk düzeninin kendisine hukuki sonuç bağladığı her türlü olgudur. İnsan eliyle gerçekleşmesi gerekmez. Örneğin [[Ölüm]] bir hukuki olaydır; mirasın geçmesi gibi sonuçlar doğurur. Bir malın hasara uğraması da olay yönüyle hukuki olaydır.
+**[[Hukuki Olay]]**, hukuk düzeninin kendisine hukuki sonuç bağladığı her türlü olgudur. İnsan eliyle gerçekleşmesi gerekmez. Örneğin [[hukuk-ölüm|Ölüm]] bir hukuki olaydır; mirasın geçmesi gibi sonuçlar doğurur. Bir malın hasara uğraması da olay yönüyle hukuki olaydır.
 
 **[[Hukuki Fiil]]** ise hukuk düzeninin bir **insan davranışına** (bilinçli veya bilinçsiz bir iradeye dayanan harekete) sonuç bağlamasıdır. Birinin kalemini kırmak veya bir mala zarar vermek artık olay değil, hukuki fiildir. Sarhoşken araç kullanıp birine çarpmak bilinçsizce gerçekleşse de sorumluluk doğurur; ehliyetin geri alınması ve cezai yaptırım gündeme gelir. Bir devlet memurunun hırsızlık yapması gibi tek bir fiil, aynı anda hem [[hukuk-4#1.3. Ceza Hukuku (Criminal Law)|ceza hukuku]] hem de disiplin hukuku bakımından ayrı [[hukuk-7#Hukuka Aykırılığın Karşılığı: Yaptırım Türleri|yaptırımlar]] doğurabilir.
 
@@ -73,7 +73,7 @@ Hukuk düzeni, günlük yaşamdaki her gelişmeye değil, yalnızca kendi belirl
 
 **[[Hukuki İşlem]]**, hukuki bir sonuca yönelmiş **irade açıklamasıdır**. İşlemin kurulması için iki aşama gerekir: Kişinin içinde oluşan **irade** ve bunun dışa yansıtılan **irade beyanı**. İrade hile, hata veya tehditle bozulmuşsa (bkz. [[hukuk-7#Geçersizlik Yaptırımı ve Türleri|iradeyi sakatlayan haller]]) kişi sağlıklı biçimde istemeden işlem yapmış olur.
 
-[[hukuk-4#2.2. Borçlar Hukuku|Borçlar Hukukunda]] sözleşmeleri oluşturan iki temel irade beyanı **[[İcap]]** (öneri) ve **[[Kabul]]**dür. Günlük alışverişte bu mekanizma çoğu zaman konuşmadan işler. Bakkala girip ekmek almaya niyetlenmek iradedir. Ekmeği alıp kasaya koymak icap, satıcının ekmeği satıp parayı alması ise kabuldür. Satıcı "satmıyorum" derse veya internet alışverişinde talebi iptal ederse kabul gerçekleşmediği için hukuki işlem doğmaz.
+[[hukuk-4#2.2. Borçlar Hukuku|Borçlar Hukukunda]] sözleşmeleri oluşturan iki temel irade beyanı **[[İcap]]** (öneri) ve **[[Kabul]]**'dür. Günlük alışverişte bu mekanizma çoğu zaman konuşmadan işler. Bakkala girip ekmek almaya niyetlenmek iradedir. Ekmeği alıp kasaya koymak icap, satıcının ekmeği satıp parayı alması ise kabuldür. Satıcı "satmıyorum" derse veya internet alışverişinde talebi iptal ederse kabul gerçekleşmediği için hukuki işlem doğmaz.
 
 Derste icap öncesindeki çağrı aşaması olarak **[[İcaba Davet]]** kavramı işlenmiştir. Satıcının müşteriyi teklif yapmaya çağırmasıdır; köftecinin önünden geçenlere "gel gel" yapması gibi. (Vitrinde fiyatı gösterilen ürünler ile fiyat kataloglarına ilişkin güncel kanun hükmü notun sonundaki düzeltmeler bölümünde açıklanmıştır.)
 
@@ -178,19 +178,5 @@ Fiil ehliyeti eksik olan kişilerin hukuki işlemlerini yürütmek için üç te
 
 ## Terminoloji ve Mevzuat Düzeltmeleri
 
-Dersteki anlatımda güncel mevzuatla teknik olarak ayrışan dört nokta aşağıda netleştirilmiştir:
-
 - **Iztırar halinde doğa olayları:** Derste öğrencinin "ormanda karda mahsur kalma" örneği saldırı/tehdit gerekçesiyle reddedilmiştir. Oysa zorunluluk halinde tehlike yalnızca insandan gelmek zorunda değildir; donma tehlikesi gibi doğa olayları karşısında başkasının kulübesinin kapısını kırıp odununu yakmak da ıztırar haline girer.
 - **Fiyatlı teşhir ve fiyat listeleri:** Derste vitrinde fiyatı gösterilen ürünler ve fiyat katalogları icaba davet sayılmıştır. Türk Borçlar Kanunu m. 8/2 uyarınca fiyatını göstererek mal sergilenmesi veya tarife/fiyat listesi gönderilmesi, aksi açıkça ve kolaylıkla anlaşılmadıkça **icaba davet değil, öneri (icap)** sayılır.
-- **Gaiplikte evliliği bitiren dava:** Derste "iptal davası" ifadesi geçmiş olsa da Türk Medeni Kanunu m. 131 gereğince doğru terim **evliliğin feshi** davasıdır (gaiplik başvurusuyla birlikte veya ayrı davayla istenebilir).
-- **Gaiplikte 100 yaş sınırı ve miras süreleri:** Derste 100 yaş kuralı bekleme süresi olmadan gaiplik alınması, miras süreleri ise 15 ve 10 yıl biçiminde anılmıştır. Türk Medeni Kanunu m. 584 uyarınca mirasçıların güvence (teminat) süresi ölüm tehlikesinde **5 yıl**, uzun süre haber alınamamamda **15 yıl** olup her hâlde gaibin **100 yaşına** varmasıyla sınırlıdır. Ayrıca TMK m. 588 gereğince mal varlığı 10 yıldır resmen yönetilen veya 100 yaşını dolduracak süreye ulaşan kişi hakkında **Hazine** gaiplik talep edebilir.
-
-# Hoca ve Ders Notu Eleştirileri
-
-Bu derste hukuk, baştan sona çatışmasız ve teknik bir aygıt gibi sunuluyor. Oysa daha 2. haftada kurulan devletin cebir tekeli, bugün meşru müdafaa ve ıztırar hali üzerinden çatlamaya başlıyor. Modern hukuk şiddet yetkisini bütünüyle devlete devreder, bireye ise yalnızca kolluğun yetişemediği o daracık saniyelerde savunma payı bırakır. Hocanın anlattığı gece mekanı vakasında öğrencilerin "Sabah tehdit aldıysa akşam neden orada bekledi, neden kaçmadı?" itirazı aslında meşru müdafaanın en keskin gerilimine dokunuyordu. Ne var ki hoca bu soruyu açmak yerine "Tek tek senaryo sormayın" diyerek tartışmayı kapattı. Orantılılık ölçütü nesnel bir cetvelmiş gibi aktarıldı; oysa bıçağa karşı ateşli silahın ya da boğaz sıkmaya karşı bıçağın hangi noktada meşru sayılacağı, yargıcın sınıfsal ve kültürel algısından bağımsız bir matematik değildir. Üstelik öğrencinin karda mahsur kalma örneğini "Saldırı veya tehdit gelecek" diye reddeden hoca, birkaç dakika önce kendisinin kurduğu "saldırı değil tehlike" ayrımıyla doğrudan çelişti.
-
-Hukuki işlem bölümünde gündelik yaşamın nasıl bir piyasa sözleşmesine indirgendiği açıkça görülüyor. Bakkala girip ekmek almak gibi sıradan bir toplumsal etkileşim "irade, icap ve kabul" şemasına hapsedildiğinde insan yalnızca hesapçı bir tüketici özneye dönüşür. Bundan daha sorunlu olanı, güncel kanun hükmünün tam tersinin öğretilmesidir. Türk Borçlar Kanunu fiyatlı teşhiri kural olarak bağlayıcı öneri sayarken vitrinlerin ve çevrimiçi fiyat listelerinin "icaba davet" diye anlatılması, üstelik internet satıcılarının siparişi keyfi biçimde iptal etmesinin doğal bir hak gibi sunulması, Yönetim Bilişim Sistemleri öğrencilerini e-ticaret hukukunun temel tüketici güvencesinden koparıyor. Dijital platformların tek taraflı sözleşme gücünü sorgulamak yerine tüketiciyi edilgenleştiren bu aktarım, basit bir dil sürçmesinden fazlasıdır.
-
-Kişiler hukukuna geçildiğinde hukukun biyolojik bedeni nasıl seçici biçimde özneleştirdiği ortaya çıkıyor. Üçüncü derste "doğumla başlar" diye çizilen hak ehliyeti çerçevesi, bu hafta miras ve soybağı gündeme gelince cenin aşamasına geri çekildi. Hocanın ceninin yaşam hakkı tartışmasını birkaç cümleyle geçip "Pratik fayda mirasta" diyerek hemen mal paylaşımına ve babalık davasına odaklanması tesadüf değil. Medeni hukuk, insan yaşamının kendisinden çok mülkiyetin kesintisiz aktarımıyla ve soybağının tesciliyle ilgilenir. Ölümde cesedin kural olarak eşya sayılmaması bedeni piyasanın dışında tutma iddiası taşısa da vasiyetle kadavraya dönüşebilmesi, beden üzerindeki mülkiyet sınırlarının aslında ne kadar geçirgen olduğunu gösteriyor.
-
-Son bölümdeki fiil ehliyeti ve kısıtlılık kuralları ise hukukun "makul insan" kurgusunu açıkça ele veriyor. Ayırt etme gücü "makul hareket etme" diye tanımlanırken kısıtlılık sebeplerinde "savurganlık" ve "kötü yaşama tarzı" devreye giriyor. Hocanın seçtiği örnekler (gece hayatı, "kadınlara para harcama", Hülya Avşar'ın annesinin kumarı ya da 16 yaşında evlilik için ekonomik düşüklüğün gerekçe sayılması), hukukun tarafsız bir akıl yürütme değil, burjuva aile düzenini ve sermaye disiplinini koruyan normatif bir denetim aygıtı olduğunu kanıtlıyor. Aynı tutarsızlık erken erginlikte de sürüyor: 15 yaşında bir çocuk babasının şirketini yönetmek için ergin kılınıp sözleşme imzalayabilir ama 18 yaşını doldurmadığı için oy kullanamaz. Hukuk, ekonomik aktörlüğü siyasal öznelliğin önüne koyar. Son olarak, hocanın "kayyum" yerine "kayyım" ayrımındaki titizliği yerinde olsa da KPSS ve banka sınavlarını bu denli vurguladığı bir oturumda gaiplikteki 100 yaş sınırını, miras güvence sürelerini ve evliliğin feshi terimini karıştırması, anlatımın pedagojik güvenilirliğini zedeliyor.

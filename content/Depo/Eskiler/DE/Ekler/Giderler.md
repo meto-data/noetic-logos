@@ -1,9 +1,8 @@
 ---
 tags:
   - akademi/dersler/dijital-ekonomi
-created: 2026-11-22
 ---
-1. [[Yatırımlar]]
+ 1. [[Yatırımlar]]
 	- [[Altyapı Yatırımları]]
 		1. Ulaşım: Köprü, yol, tünel vb.
 		2. Enerji: Nükleer santral vb.

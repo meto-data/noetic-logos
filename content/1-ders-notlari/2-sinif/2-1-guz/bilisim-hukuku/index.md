@@ -2,8 +2,8 @@
 title: Bilişim Hukuku
 tags:
   - akademi/dersler/bilisim-hukuku
-created: 2026-11-22
 ---
+
 *Bu index 2025-2026 eğitim yılı içinde girilmiştir.*
 
 **Dersi Veren**: [Şerife Büşra ÜMİT IŞIK](https://akademik.duzce.edu.tr/sbusraumitisik)

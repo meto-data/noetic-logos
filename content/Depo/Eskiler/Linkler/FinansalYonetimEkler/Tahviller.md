@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - Devlet veya firma tarafından ihraç edilir.
 - Yatırımcıya belirli aralıklarla faiz (kupon) ödemesi yapılır ve vade sonunda [[ana para]] geri ödenir

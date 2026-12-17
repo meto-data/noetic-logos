@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 **Mevduat (Deposit):** Gerçek veya tüzel kişilerin, nakdi varlıklarını belirli bir süre sonunda geri almak veya istendiğinde çekmek üzere bankalara yatırmasıdır. Banka açısından "yabancı kaynak", işletme açısından ise bilançoda `Hazır Değerler` kaleminde izlenen **en likit** varlıktır.
 

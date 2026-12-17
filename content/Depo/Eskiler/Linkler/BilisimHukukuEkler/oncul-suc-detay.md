@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/derlser/bilisim-hukuku
-created: 2026-11-22
 ---
 **Senaryo 1**: Diyelim ki zehir taciriyim. 10 Milyon Dolar vurdum. Polis beni yakaladı. "Uyuşturucu satmaktan" (Öncül Suç) 5 yıl hapis yedim. 5 yıl paşa paşa yattım, hapisten çıktım. Param nerede? Bankada, yastık altında beni bekliyor. Ee sonuç? Suç işlemek kârlı bir iş oldu. 5 yıl yattım ama hayatımın sonuna kadar krallar gibi yaşayacağım. Devlet burada enayilik etmiş olur.
 

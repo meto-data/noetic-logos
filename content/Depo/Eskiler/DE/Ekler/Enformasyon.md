@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/dijital-ekonomi
-created: 2026-11-22
 ---
 - Verinin işlenmesi, organize edilmesi ve yapılandırılmasıyla elde edilen anlamlı bir çıktıdır.
 

@@ -3,7 +3,7 @@ ders: Bilişimde Teknolojik Araştırma Yöntemleri
 hafta: 1
 tarih: 2026-09-15
 bolum: Yönetim Bilişim Sistemleri (YBS)
-konu:
+title: 1- Giriş
 created: 2026-09-15
 ---
 

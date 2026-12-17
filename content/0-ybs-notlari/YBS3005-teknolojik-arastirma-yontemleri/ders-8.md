@@ -2,7 +2,7 @@
 ders: "Bilişimde Teknolojik Araştırma Yöntemleri"
 tarih: "2026-11-24"
 bolum: "Yönetim Bilişim Sistemleri (YBS)"
-konu: "Nitel Metin Analizi, Görüşme (Mülakat), Gözlem, Dijital İz Verileri ve Deney Tasarımı"
+title: "8- Nitel Metin Analizi, Görüşme (Mülakat), Gözlem, Dijital İz Verileri ve Deney Tasarımı"
 created: "2026-11-24"
 draft: false
 ---

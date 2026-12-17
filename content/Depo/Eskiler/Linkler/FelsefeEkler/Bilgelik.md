@@ -1,7 +1,3 @@
----
-created: 2026-11-22
----
-
 - Bilginin **felsefî ve etik** boyutudur. Bir eylemin doğruluğunu, iyiliğini, gelecekteki sonuçlarını ve daha geniş bir bağlamdaki yerini sorgulamaktadır.
 - **Bilgiyi ve deneyimi** doğru yargılarda ve kararlarda uygulama yeteneğidir.
 ### Temel Özellikleri

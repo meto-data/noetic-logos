@@ -1,7 +1,3 @@
----
-created: 2026-11-22
----
-
 
 **Proje Adı:** Çilimli - Dijital Zimem Projesi
 

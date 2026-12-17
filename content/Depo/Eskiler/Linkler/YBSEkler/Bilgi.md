@@ -1,7 +1,3 @@
----
-created: 2026-11-22
----
-
 - Öznenin nesneyle temas etmesi ve akabinde onu ayırt edebilmesi. 
 - Enformasyonun uygulanmış hâlidir.
 - **Bir amaca yönelik kullanılan, organiza edilmiş enformasyondur.**

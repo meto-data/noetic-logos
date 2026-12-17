@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/dijital-ekonomi
-created: 2026-11-22
 ---
 - Fintek, bankacılık veya sigortacılık işlemlerinde kullanılan/rol oynayan teknolojilerdir.
 	- **Örneğin:** Paypal, Papara, Findeks

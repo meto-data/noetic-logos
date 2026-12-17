@@ -1,6 +1,6 @@
 ---
-created: "2026-11-20"
-title: "Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni"
+created: 2026-11-20
+title: 9- Üretim İşlevi, Sistem Tasarımı ve İşyeri Düzeni
 ---
 
 

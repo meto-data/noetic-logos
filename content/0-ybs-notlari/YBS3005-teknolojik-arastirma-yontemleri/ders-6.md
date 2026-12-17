@@ -3,7 +3,7 @@ ders: Bilişimde Teknolojik Araştırma Yöntemleri
 hafta: 6
 tarih: 2026-10-20
 bolum: Yönetim Bilişim Sistemleri (YBS)
-konu: "Bilişimde Araştırma Yöntemleri: Araştırma Deseni Mimarisi, Olasılık Dağılımları, Örnekleme Kuramı ve Matematiksel Boyutlandırma"
+title: "6- Bilişimde Araştırma Yöntemleri: Araştırma Deseni Mimarisi, Olasılık Dağılımları, Örnekleme Kuramı ve Matematiksel Boyutlandırma"
 created: 2026-10-20
 draft: false
 ---

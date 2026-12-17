@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - Menkulleştirmenin Türkiye'deki hâlidir. İhraççıların kendi ticarî işlemlerinden doğan alacakları karşısında ihraç ettikleri kıymetli evraklardır.
 	- "**Bankaların veya büyük şirketlerin elindeki "tahsil edilecek paraları" bir havuzda toplayıp, bunları bir yatırım aracına dönüştürmesi.**"

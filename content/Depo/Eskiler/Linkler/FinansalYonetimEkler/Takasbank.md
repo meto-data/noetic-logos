@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - Borsada yapılan işlemlerin takasının (para ve hissenin el değiştirmesini) **garantörüdür**.
 

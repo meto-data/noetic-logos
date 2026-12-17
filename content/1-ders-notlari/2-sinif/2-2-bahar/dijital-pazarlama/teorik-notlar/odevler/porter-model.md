@@ -1,7 +1,3 @@
----
-created: 2026-11-22
----
-
 - Bir sektördeki rekabet yapısını analiz ederek işletmelerin stratejik pozisyonlarını belirlemelerine yardımcı olan bir modeldir.
 #### [[Rakipler Arasındaki Rekabet Şiddeti]]
 - Sektördeki rekabet şiddeti işte.

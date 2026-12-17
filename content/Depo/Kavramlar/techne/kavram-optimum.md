@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/techne
-created: 2026-11-22
 ---
 Belirlenen bir ölçüte ve kısıtlara göre ulaşılabilecek en uygun durumdur. “Mutlak en iyi” anlamına gelmez. Olurlu çözümler arasında amaç fonksiyonunu maksimum (kâr gibi) ya da minimum (maliyet, süre gibi) yapan çözümdür.
 

@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/kavramlar/bilisim
-created: 2026-11-22
 ---
 Bir şeyin sabit bir oranda katlanarak artması (ya da azalması). Lineer artıştan farklı ekleme değil, **çarpma** olmasıdır.
 

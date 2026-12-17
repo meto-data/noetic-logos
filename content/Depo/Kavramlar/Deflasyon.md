@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/kavramlar
-created: 2026-11-22
 ---
 **de-** "aşağı, uzaklaşma" + **flare** "üflemek, kabarmak" + **-atio** \[fiilden isim yapan ek\]
 

@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/dijital-ekonomi
-created: 2026-11-22
 ---
 Latince **inflatio** "şişme, kabarma". < **in-** "içine" + **flare** "üflemek".
 

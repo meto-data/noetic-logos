@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/ybs
-created: 2026-11-22
 ---
 - Organizasyon, çevreden gerekli kaynakları alıp işleyerek çıktı hâline dönüştüren, kendi kuralları olan sosyal ve yasal bir yapıdır.
 - Teknik bakış açısıyla organizasyonlar; yeni teknolojiler kullanıldığında girdilerin nasıl çıktılar hâline geleceğine odaklanır.

@@ -15,8 +15,8 @@ database: Supabase PostgreSQL 17.12 (eu-central-1)
 tables: 32
 columns: 284
 foreign_keys: 40
-created: 2026-12-02
 ---
+
 # Hydrointer B2B Doğrudan Sipariş Portalı: Kapsamlı Savunma ve Sistem El Kitabı
 
 > [!abstract] Bu Dokümanın Amacı

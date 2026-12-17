@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/kavramlar
-created: 2026-11-22
 ---
 **mono-** "tek" + **opsōnia** "alışveriş, erzak satın alma".
 

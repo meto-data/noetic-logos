@@ -1,6 +1,5 @@
 ---
 title: Kasten Yazdırılan İngilizce Kelimeler
-created: 2026-11-22
 ---
 Diğer notlarda hepsi mevcut, ancak o notlardaki birçok terimi hoca "yazın" diye söylemedi, veya diğer derslerde de defaatle vurgulamadı. Bunlar sadece kasten yazın diyerek söylediklerini ve defaatle vurguladıklarını içeriyor. Çevirilerini kendiniz bulun, alıştırma mahiyetinde.
 

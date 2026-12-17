@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 Tahvilin üzerinde bulunan ve belirli dönemlerde yatırımcıya yapılacak olan **faiz ödeme yükümlülüğünü** gösteren belgelerdir.
 

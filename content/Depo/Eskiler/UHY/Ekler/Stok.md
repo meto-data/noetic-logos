@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/uhy
-created: 2026-11-22
 ---
 İşletmelerin satmak, tüketmek veya üretmek amacıyla edindiği; makul bir süre sonunda elden çıkarılması düşünülen varlıklardır.
 

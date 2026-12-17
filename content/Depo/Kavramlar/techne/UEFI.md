@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/techne
-created: 2026-11-22
 ---
 UEFI; **Unified Extensible Firmware Interface**. Birleştirilmiş Genişletilebilir Ürün Yazılımı Arayüzü.
 

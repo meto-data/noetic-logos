@@ -3,7 +3,7 @@ ders: Bilişimde Teknolojik Araştırma Yöntemleri
 hafta: 2
 tarih: 2026-09-22
 bolum: Yönetim Bilişim Sistemleri (YBS)
-konu:
+title: 2- Amaç Biçimleri, Genel Kavramlar
 created: 2026-09-22
 ---
 ## Kavramsal Çerçeve

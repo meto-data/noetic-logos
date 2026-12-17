@@ -1,5 +1,5 @@
 ---
-created: 2026-11-22
+created: " 2026-17-09"
 title: 5- Talep Tahminleme, Kuruluş Yeri Dinamikleri ve Kapasite Yönetim
 ---
 # Talep Tahmini, Kuruluş Yeri Seçimi ve Kapasiteye Giriş

@@ -3,7 +3,7 @@ ders: Bilişimde Teknolojik Araştırma Yöntemleri
 hafta: 4
 tarih: 2026-10-06
 bolum: Yönetim Bilişim Sistemleri (YBS)
-konu:
+title: 4- Hipotez ve Literatür Taraması
 created: 2026-10-06
 draft: false
 ---

@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/kavramlar
-created: 2026-11-22
 ---
 Sonuçlar bilimsel bilgiyi, uygulamayı, politikaları veya gelecekteki araştırmaları etkileyecek mi?
 

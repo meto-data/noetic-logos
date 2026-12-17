@@ -1,7 +1,6 @@
 ---
 tags:
   - akademi/dersler/finansal-yonetim
-created: 2026-11-22
 ---
 - Bir yatırım malının mülkiyetinin **kiralayan şirkete** kalması, kullanım hakkının ise *belirli bir kira bedeli* karşılığında **kiracıya (işletme)** bırakılmasıdır. 
 - **Geç Latince** *lexara* "gevşetmek, salmak"  > **Fransızca** *laissier* "bırakmak"  > **İngilizce** *leasing* "her türlü kiralama". Mülkiyetin bağını gevşetip kullanım hakkını başkasına salmak/bırakmak demektir.

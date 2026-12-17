@@ -2,7 +2,6 @@
 tags:
   - akademi/dersler/uhy
 title: Üretim ve Hizmetler Yönetimi
-created: 2026-11-22
 ---
 Bu ders slaytlar üzerinden ilerlemektedir. Genel olarak iyi ilerlese de öğrenciler tarafından matematiksel işlemlerin kullanıldığı konulara gelince iyi anlatamadığı söyleniliyor, o derslere katılmadığım için yorum yapamayacağım.
 

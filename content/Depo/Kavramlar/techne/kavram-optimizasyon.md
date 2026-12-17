@@ -1,7 +1,6 @@
 ---
 tags:
   - bilgi/techne
-created: 2026-11-22
 ---
 [[kavram-optimizasyon|En uygun noktanın]] sistematik olarak bulunması sürecidir. Kısıtlar altında, karar değişkenlerinin amaç fonksiyonunu en iyileyecek değerleri matematiksel yöntemlerle belirlenir.
 
