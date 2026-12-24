@@ -48,7 +48,7 @@ Yazılı metinlerde ve örf-âdet kurallarında somut bir kural bulunmadığı z
 # 2. Hukuk Kurallarının Türleri
 
 ## 2.1. Emredici Hukuk Kuralı
-Toplum düzenni, ahlâkı, kamu menfaatini ve zayıf tarafları keyfî tasarruflardan koruma ihtiyacından kaynaklanır. Tarafların mutlak sûrette uymak zorunda olduğu kurallardır. Emredici hukuk kuralı; **kişilerin aralarındaki münasebetlerde farkı yönde anlaşma yapmalarının kanunen engellendiği, doğrudan ve zorlayıcı biçimde tatbik edilen hukuk kuralıdır**. Örneğin, erginlik yaşının 18 olarak belirlenmesi veya evliliğin resmî memur huzurunda kurulması zorunluluğu emredici kuraldır. Emredici kural, tarafların serbest iradeleriyle değiştirebildiği yedek hukuk kurallarından kamu düzenini mutlak koruma vasfıyla ayrılır.
+Toplum düzenini, ahlâkı, kamu menfaatini ve zayıf tarafları keyfî tasarruflardan koruma ihtiyacından kaynaklanır. Tarafların mutlak sûrette uymak zorunda olduğu kurallardır. Emredici hukuk kuralı; **kişilerin aralarındaki münasebetlerde farkı yönde anlaşma yapmalarının kanunen engellendiği, doğrudan ve zorlayıcı biçimde tatbik edilen hukuk kuralıdır**. Örneğin, erginlik yaşının 18 olarak belirlenmesi veya evliliğin resmî memur huzurunda kurulması zorunluluğu emredici kuraldır. Emredici kural, tarafların serbest iradeleriyle değiştirebildiği yedek hukuk kurallarından kamu düzenini mutlak koruma vasfıyla ayrılır.
 
 ## 2.2. Yedek Hukuk Kuralları
 ### Tamamlayıcı Hukuk Kuralı

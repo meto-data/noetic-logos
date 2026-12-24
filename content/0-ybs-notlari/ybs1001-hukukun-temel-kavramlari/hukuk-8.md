@@ -129,9 +129,9 @@ Ceset bulunmamasına karşın kişinin **ölümüne kesin gözle bakılmasını 
 
 #### 3. Gaiplik
 
-Ortada ceset yoktur ve kişinin **ölmüş olması olası** görünmektedir. Düşen uçağın enkazına ulaşılamayıp yolcunun ıssız bir adaya yüzmüş olma ihtimali (*Lost* dizisi örneği) [[Gaiplik]] kapsamındadır. Kararı **mahkeme** verir. İki sebebi vardır:
+Ortada ceset yoktur ve kişinin **ölmüş olması olası** görünmektedir. Düşen uçağın enkazına ulaşılamayıp yolcunun ıssız bir adaya yüzmüş olma ihtimali [[Gaiplik]] kapsamındadır. Kararı **mahkeme** verir. İki sebebi vardır:
 
-- **Uzun süreden beri haber alınamama:** Kişinin olağan bir günde evden çıkıp (örneğin Eren'in okula diye çıkıp) bir daha dönmemesi halidir. Dava açmak için son haber tarihinden itibaren **5 yıl** beklenir.
+- **Uzun süreden beri haber alınamama:** Kişinin olağan bir günde evden çıkıp bir daha dönmemesi hâlidir. Dava açmak için son haber tarihinden itibaren **5 yıl** beklenir.
 - **Ölüm tehlikesi içinde kaybolma:** Kişinin fırtınalı havada tekneyle balığa çıkması ya da kar yağışında kayağa gidip geri dönmemesi gibi tehlikeli bir olayda kaybolmasıdır. Ölüm olasılığı daha yüksek olduğundan bekleme süresi **1 yıl**dır.
 
 Başvuru üzerine mahkeme ilana çıkar (en az 6 ay beklenir) ve kişi ortaya çıkmazsa gaiplik kararı verir. Karar **geriye yürür**; kişi kaybolduğu (tehlikenin gerçekleştiği veya son haberin alındığı) tarihte ölmüş sayılır. Alacaklılar, borçlular ve mirasçılar bakımından bu tarih belirleyicidir.
@@ -174,9 +174,9 @@ Fiil ehliyeti eksik olan kişilerin hukuki işlemlerini yürütmek için üç te
 
 - **[[Veli]]:** 18 yaşından küçüklerin (velayet altındakilerin) yasal temsilcisidir; kural olarak anne-baba veya evlat edinendir.
 - **[[Vasi]]:** Kısıtlanan yetişkinlerin (ve velisi bulunmayan küçüklerin) **tüm kişilik ve mal varlığını** yöneten, mahkemece atanıp denetlenen temsilcidir. Ev satışı, kiralama veya evlenme gibi işlemlerde vasi onayı gerekir. Kısıtlama kararları üçüncü kişileri korumak için ilan edilir; vasiler aile dışından avukat veya mali müşavir gibi uzmanlar arasından da seçilebilir.
-- **[[Kayyım]]:** Kişinin tüm mal varlığını değil, yalnızca **belirli bir işi görmek veya belirli bir mal varlığını yönetmek** üzere mahkemece atanan temsilcidir (babalık davasında cenine kayyım atanması gibi). Hukuk dilindeki doğru yazılış "kayyım"dır; günlük dilde yaygınlaşan "kayyum" sözcüğü sözlükte cami hademesi anlamına gelir.
+- **[[Kayyım]]:** Kişinin tüm mal varlığını değil, yalnızca **belirli bir işi görmek veya belirli bir mal varlığını yönetmek** üzere mahkemece atanan temsilcidir (babalık davasında cenine kayyım atanması gibi). 
 
 ## Terminoloji ve Mevzuat Düzeltmeleri
 
-- **Iztırar halinde doğa olayları:** Derste öğrencinin "ormanda karda mahsur kalma" örneği saldırı/tehdit gerekçesiyle reddedilmiştir. Oysa zorunluluk halinde tehlike yalnızca insandan gelmek zorunda değildir; donma tehlikesi gibi doğa olayları karşısında başkasının kulübesinin kapısını kırıp odununu yakmak da ıztırar haline girer.
+- **Iztırar halinde doğa olayları:** Derste "ormanda karda mahsur kalma" örneği saldırı/tehdit gerekçesiyle reddedilmiştir. Oysa zorunluluk halinde tehlike yalnızca insandan gelmek zorunda değildir; donma tehlikesi gibi doğa olayları karşısında başkasının kulübesinin kapısını kırıp odununu yakmak da ıztırar haline girer.
 - **Fiyatlı teşhir ve fiyat listeleri:** Derste vitrinde fiyatı gösterilen ürünler ve fiyat katalogları icaba davet sayılmıştır. Türk Borçlar Kanunu m. 8/2 uyarınca fiyatını göstererek mal sergilenmesi veya tarife/fiyat listesi gönderilmesi, aksi açıkça ve kolaylıkla anlaşılmadıkça **icaba davet değil, öneri (icap)** sayılır.
