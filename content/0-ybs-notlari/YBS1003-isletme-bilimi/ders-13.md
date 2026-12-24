@@ -7,7 +7,7 @@ title: "13- Finansman İşlevi, Finansal Tablolar, Finansman Kaynakları ve Fina
 
 ## Bütüncül Çerçeve
 
-Pazarlama üretilen malı gelire çevirir (bkz. [[ders-12|Pazarlama Karması]]). Tüm bu çarkın dönebilmesi için ise **[[Finansman]]** işlevinin kurduğu denge gerekir. Finansman çoğu zaman dar biçimde "para bulmak" sanılır. Oysa asıl mesele işletmenin faaliyetlerinde kullandığı varlıklarla bu varlıkları edinirken dayandığı kaynakların süresini, maliyetini ve riskini eşleştirmektir. Bu yapı dört bağlantılı katmanda işler: önce varlık ihtiyacı planlanır, ardından durum finansal tablolarla okunur, sonrasında kısa ve uzun vadeli yabancı kaynaklarla öz kaynaklar arasında seçim yapılır ve tüm bu kararlar faiz, enflasyon, reel getiri ve piyasa koşulları içinde tartılır.
+Pazarlama üretilen malı gelire çevirir (bkz. [[ATLAS/0-ybs-notlari/YBS1003-isletme-bilimi/ders-12|Pazarlama Karması]]). Tüm bu çarkın dönebilmesi için ise **[[Finansman]]** işlevinin kurduğu denge gerekir. Finansman çoğu zaman dar biçimde "para bulmak" sanılır. Oysa asıl mesele işletmenin faaliyetlerinde kullandığı varlıklarla bu varlıkları edinirken dayandığı kaynakların süresini, maliyetini ve riskini eşleştirmektir. Bu yapı dört bağlantılı katmanda işler: önce varlık ihtiyacı planlanır, ardından durum finansal tablolarla okunur, sonrasında kısa ve uzun vadeli yabancı kaynaklarla öz kaynaklar arasında seçim yapılır ve tüm bu kararlar faiz, enflasyon, reel getiri ve piyasa koşulları içinde tartılır.
 
 ```mermaid
 flowchart TD
@@ -55,7 +55,7 @@ Bu fark, işletmenin kısa dönem faaliyetlerinde kullanabileceği ve hızlı na
 
 Günümüzde kripto varlıklar, *opsiyon* ve *futures* gibi türev araçlar ile *fintech* çözümleri paranın maliyetini ve alternatiflerini karmaşıklaştırmıştır. Türkiye gibi ekonomilerde üretim riski almak yerine finansal varlıklardan daha yüksek getiri sağlanabilmesi, reel yatırımları zorlaştıran yapısal bir sorun oluşturur.
 
-> **Not:** Finansman işlemlerinin muhasebeleştirilmesi ve özellikle maliyet hesaplaması ayrı bir uzmanlık alanıdır. Fiyat nasıl belirlenirse belirlensin, gerçek kâr marjını ve performansın değerlendirilmesini maliyet hesabı belirlediği için yöneticinin maliyet mantığını kavraması şarttır (bkz. [[ders-12#2. Fiyatlandırma: Gelir Yaratan Tek Bileşen|fiyatlandırma ve marj]]).
+> **Not:** Finansman işlemlerinin muhasebeleştirilmesi ve özellikle maliyet hesaplaması ayrı bir uzmanlık alanıdır. Fiyat nasıl belirlenirse belirlensin, gerçek kâr marjını ve performansın değerlendirilmesini maliyet hesabı belirlediği için yöneticinin maliyet mantığını kavraması şarttır (bkz. [[ATLAS/0-ybs-notlari/YBS1003-isletme-bilimi/ders-12#2. Fiyatlandırma: Gelir Yaratan Tek Bileşen|fiyatlandırma ve marj]]).
 
 ---
 
