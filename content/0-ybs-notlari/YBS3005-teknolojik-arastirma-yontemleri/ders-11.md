@@ -2,7 +2,7 @@
 created: "2026-12-15"
 title: "11- Nitel Veri Analizi ve Araştırmanın Raporlanması"
 ---
-
+ 
 Bilimsel araştırma yolculuğunun son iki durağı, sayısal olmayan ham metin yığınlarından sistemli bulgular çıkarmak (**[[Nitel Veri Analizi]]**) ve elde edilen tüm nicel ya da nitel çıktıları evrensel akademik standartlara uygun yazılı bir esere dönüştürmektir (**[[Araştırma Raporu]]**). Yirmi saatlik bir görüşme kaydı döküldüğünde yaklaşık iki yüz sayfalık yoğun bir metne dönüşür. Bu metni gelişigüzel okuyup izlenim aktarmak bilimsel analiz değildir; aksine her adımı belgelenen, denetlenebilir ve şeffaf bir kodlama disiplini gerekir. Analiz tamamlandığında ise bütün emek, kapak sayfasından kaynakça ve eklere uzanan standart bir rapor mimarisi içinde okuyucuya, hakem heyetine veya jüriye sunulur.
 
 ```mermaid

@@ -26,7 +26,7 @@ flowchart TD
 
 ## Hukuka Uygunluk Sebepleri: Bizzat Hak Arama Yasağının İstisnaları
 
-Hukuk sisteminde temel kural, hakkını yargı organları eliyle aramaktır. Kişinin güç kullanarak kendi hakkını bizzat almaya çalışması (**[[İhkak-ı Hak]]**, bkz. [[hukuk-2#Kavramsal Çerçeve|2. hafta kavramsal çerçevesi]]) yasaktır. Borcunu ödemeyen arkadaşından parayı zorla alamaz, bir yakınını öldüren kişiyi yakalayıp bir yere kapatamazsın. Buna karşılık kolluk kuvvetine başvurma imkânı bulunmayan bazı acil durumlarda, olağan şartlarda hukuka aykırı sayılacak davranışlar hukuka uygun kabul edilir.
+Hukuk sisteminde temel kural, hakkını yargı organları eliyle aramaktır. Kişinin güç kullanarak kendi hakkını bizzat almaya çalışması (**[[İhkak-ı Hak]]**) yasaktır. Borcunu ödemeyen arkadaşından parayı zorla alamaz, bir yakınını öldüren kişiyi yakalayıp bir yere kapatamazsın. Buna karşılık kolluk kuvvetine başvurma imkânı bulunmayan bazı acil durumlarda, olağan şartlarda hukuka aykırı sayılacak davranışlar hukuka uygun kabul edilir.
 
 ### Meşru Müdafaa (Yasal Savunma)
 
@@ -38,11 +38,11 @@ Hukuk sisteminde temel kural, hakkını yargı organları eliyle aramaktır. Ki�
 
 Orantılılık, silaha mutlaka silahla ya da bıçağa mutlaka bıçakla karşılık vermek anlamına gelmez; saldırganın gücü ve tehlikenin ağırlığı birlikte tartılır. Kardeşinin ya da arkadaşının üzerine çullanıp boğazını sıkan çok daha güçlü bir saldırganı bacağından bıçaklamak meşru müdafaa sayılır. Benzer biçimde bıçakla saldıran birine silahla koluna veya bacağına ateş etmek de orantısız değildir; bıçak kalbe veya mideye saplanarak ölüme yol açabilir.
 
-Derste aktarılan yargı kararında, husumetli olduğu kişi sabah yolda mekan sahibini "Akşam gelip öldüreceğim" diye tehdit eder. Akşam mekan sahibinin işlettiği yere elinde silahla dalınca mekan sahibi kendi silahını çekip onu vurur ve öldürür. Mahkeme bu eylemi meşru müdafaa saymıştır. Sabahki söz henüz mevcut saldırı yaratmasa da akşam mekana silahla girilmesi saldırıyı başlatmıştır. Ayrıca kullanılan silahın ruhsatlı olup olmaması, savunmanın meşru müdafaa niteliğini değiştirmez.
+Husumetli olduğu kişi sabah yolda mekân sahibini "Akşam gelip öldüreceğim" diye tehdit eder. Akşam mekân sahibinin işlettiği yere elinde silahla dalınca mekân sahibi kendi silahını çekip onu vurur ve öldürür. Mahkeme bu eylemi meşru müdafaa saymıştır. Sabahki söz henüz mevcut saldırı yaratmasa da akşam mekâna silahla girilmesi saldırıyı başlatmıştır. Ayrıca kullanılan silahın ruhsatlı olup olmaması, savunmanın meşru müdafaa niteliğini değiştirmez.
 
 ### Iztırar (Zorunluluk) Hali
 
-[[Iztırar Hâli]] (zorunluluk hali), kişinin kendi sebep olmadığı bir tehlikeden kurtulmak için olayla ilgisiz bir üçüncü kişinin hakkına zarar vermek zorunda kalmasıdır. Unsurları şunlardır:
+[[Iztırar Hâli]] (zorunluluk hâli), kişinin kendi sebep olmadığı bir tehlikeden kurtulmak için olayla ilgisiz bir üçüncü kişinin hakkına zarar vermek zorunda kalmasıdır. Unsurları şunlardır:
 
 - **Tehlike bulunması:** Kendisine veya başkasına ait bir hakka yönelmiş bir **tehlike** olmalıdır (bir insan saldırısı şart değildir).
 - **Kendi kusuruyla doğmama ve yakınlık:** Tehlikeye kişinin kendisi yol açmamış olmalı, tehlike mevcut veya çok yakın bulunmalıdır.
@@ -75,12 +75,12 @@ Hukuk düzeni, günlük yaşamdaki her gelişmeye değil, yalnızca kendi belirl
 
 [[hukuk-4#2.2. Borçlar Hukuku|Borçlar Hukukunda]] sözleşmeleri oluşturan iki temel irade beyanı **[[İcap]]** (öneri) ve **[[Kabul]]**'dür. Günlük alışverişte bu mekanizma çoğu zaman konuşmadan işler. Bakkala girip ekmek almaya niyetlenmek iradedir. Ekmeği alıp kasaya koymak icap, satıcının ekmeği satıp parayı alması ise kabuldür. Satıcı "satmıyorum" derse veya internet alışverişinde talebi iptal ederse kabul gerçekleşmediği için hukuki işlem doğmaz.
 
-Derste icap öncesindeki çağrı aşaması olarak **[[İcaba Davet]]** kavramı işlenmiştir. Satıcının müşteriyi teklif yapmaya çağırmasıdır; köftecinin önünden geçenlere "gel gel" yapması gibi. (Vitrinde fiyatı gösterilen ürünler ile fiyat kataloglarına ilişkin güncel kanun hükmü notun sonundaki düzeltmeler bölümünde açıklanmıştır.)
+Derste icap öncesindeki çağrı aşaması olarak **[[İcaba Davet]]** kavramı işlenmiştir. Satıcının müşteriyi teklif yapmaya çağırmasıdır; köftecinin önünden geçenlere "gel gel" yapması gibi.
 
 Hukuki işlemler taraf sayısına göre ikiye ayrılır:
 
 - **İki taraflı hukuki işlemler ([[Sözleşme]]ler):** Karşılıklı irade beyanlarının (icap ve kabulün) uyuşmasıyla kurulur. Bir tarafta birden fazla kişi bulunabilir; belirleyici olan iki tarafın uzlaşmasıdır.
-- **Tek taraflı hukuki işlemler:** Yalnızca bir kişinin irade beyanıyla hukuki sonuç doğurur; karşı tarafın kabulüne ihtiyaç yoktur (ayrıca bkz. [[hukuk-3#Yenilik Doğuran Hakların İç Tasnifi|bozucu yenilik doğuran haklar]]). **[[Fesih]]** (işverenin işçiyi işten çıkarması) ve **[[Vasiyetname]]** (kişinin ölüm sonrası mal varlığı tasarrufu) buna örnektir. [[hukuk-4#3.1. İş Hukuku (Labor Law)|İş Hukuku]] bağlamında işveren haklı bir sebeple (örneğin başka işçiye cinsel taciz) tazminatsız fesih yapabilir; geçerli bir sebep göstermeden, performans düşüklüğünden ya da iş yerini kapatarak çıkış verirse [[hukuk-7#2. Tazminat|kıdem tazminatı]] ödemesi gerekir.
+- **Tek taraflı hukuki işlemler:** Yalnızca bir kişinin irade beyanıyla hukuki sonuç doğurur; karşı tarafın kabulüne ihtiyaç yoktur (ayrıca bkz. [[hukuk-3#Yenilik Doğuran Hakların İç Tasnifi|bozucu yenilik doğuran haklar]]). **[[Fesih]]** (işverenin işçiyi işten çıkarması) ve **[[Vasiyetname]]** (kişinin ölüm sonrası mal varlığı tasarrufu) buna örnektir. [[hukuk-4#3.1. İş Hukuku (Labor Law)|İş Hukuku]] bağlamında işveren haklı bir sebeple (örneğin başka işçiye cinsel taciz) tazminatsız fesih yapabilir; geçerli bir sebep göstermeden, performans düşüklüğünden ya da iş yerini kapatarak çıkış verirse [[Kıdem tazminatı|kıdem tazminatı]] ödemesi gerekir.
 
 | Kavram | Ayırt Edici Unsur | Somut Örnek |
 | :--- | :--- | :--- |
@@ -94,7 +94,7 @@ Hukuki işlemler taraf sayısına göre ikiye ayrılır:
 
 ### Kişiliğin Başlangıcı: Sağ ve Tam Doğum
 
-Gerçek kişilik, çocuğun **sağ ve tam doğum anında** başlar. Derste öğrenci Umut'un doğum tarihi olan 4 Ekim 2006, saat 11.17 üzerinden açıklandığı üzere, 11.16'da doğum tamamlanmadığı için kişilik henüz başlamamıştır.
+Gerçek kişilik, çocuğun **sağ ve tam doğum anında** başlar.
 
 - **Sağ doğum:** Çocuk canlı doğmalıdır; ölü doğan çocuk kişilik kazanamaz.
 - **Tam doğum:** Fiziksel veya zihinsel eksiksizliği anlatmaz. Eksik uzuvlu ya da zihinsel engelli doğan bebek de tam bir kişidir. "Tam doğum", çocuğun ana rahminden **tamamen çıkma anını** ifade eder.
